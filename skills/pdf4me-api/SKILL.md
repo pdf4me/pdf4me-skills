@@ -99,3 +99,8 @@ For full details — auth examples, encoding snippets, error codes, async pollin
 | Compress / reduce the file size of a PDF                               | `references/optimize.md`    |
 | Optimize a PDF for web delivery or online viewing                      | `references/optimize.md`    |
 | Optimize a PDF for printing                                            | `references/optimize.md`    |
+| Delete blank / empty pages from a PDF automatically                    | `references/organize.md`    |
+| Delete specific pages by page number or range from a PDF               | `references/organize.md`    |
+| Extract specific pages from a PDF into a new document                  | `references/organize.md`    |
+| Rotate specific pages within a PDF                                     | `references/organize.md`    |
+| Rotate all pages in an entire PDF document                             | `references/organize.md`    |
