@@ -44,3 +44,10 @@ For full details — auth examples, encoding snippets, error codes, async pollin
 | Generate a standalone barcode image                                    | `references/barcode.md` |
 | Read / detect barcodes in a PDF                                        | `references/barcode.md` |
 | Create or read a Swiss QR payment bill                                 | `references/barcode.md` |
+| Embed file attachments inside a PDF                                    | `references/edit.md`    |
+| Add an HTML header or footer to PDF pages                              | `references/edit.md`    |
+| Add whitespace margins to a PDF                                        | `references/edit.md`    |
+| Stamp page numbers onto a PDF                                          | `references/edit.md`    |
+| Overlay an image watermark or logo on PDF pages                        | `references/edit.md`    |
+| Add a signature image to a PDF                                         | `references/edit.md`    |
+| Overlay a text watermark or stamp on PDF pages                         | `references/edit.md`    |
