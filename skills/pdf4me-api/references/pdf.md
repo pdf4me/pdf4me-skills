@@ -1,49 +1,46 @@
-# PDF4me PDF API Reference
+# PDF — Parameter Reference
 
-The PDF category provides utility endpoints for inspecting and recovering PDF documents — extracting raw document information or structured metadata, and repairing corrupted files.
+Parameter reference for every PDF4me **pdf** utility endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, the common response envelope, error codes, and async polling, see [`auth-and-conventions.md`](auth-and-conventions.md).
 
-> All requests use `Authorization: Basic <api_key>` and `Content-Type: application/json`.  
-> Add `"async": true` to any payload to use asynchronous mode (202 + `Location` polling).
+All PDF utility requests use `POST https://api.pdf4me.com/api/v2/<Action>`.
 
-Full docs index: <https://docs.pdf4me.com/pdf4me-api/pdf/>
+Docs index: https://docs.pdf4me.com/pdf4me-api/pdf/
 
 ---
 
 ## Table of Contents
 
-1. [GetPdfInformation](#getpdfinformation)
-2. [GetPdfMetadata](#getpdfmetadata)
-3. [RepairPdf](#repairpdf)
+- [Quick index — pick the right endpoint](#quick-index--pick-the-right-endpoint)
+- [GetPdfInformation](#getpdfinformation)
+- [GetPdfMetadata](#getpdfmetadata)
+- [RepairPdf](#repairpdf)
 
 ---
 
-## Quick Intent Index
+## Quick index — pick the right endpoint
 
-| What the user wants to do                                                   | Action                                    |
-| --------------------------------------------------------------------------- | ----------------------------------------- |
-| Get raw document information / properties from a PDF                        | [`GetPdfInformation`](#getpdfinformation) |
-| Get structured metadata from a PDF (title, author, page count, encryption…) | [`GetPdfMetadata`](#getpdfmetadata)       |
-| Repair a corrupted or damaged PDF                                           | [`RepairPdf`](#repairpdf)                 |
+| User intent                                                                    | Action              |
+| ------------------------------------------------------------------------------ | ------------------- |
+| Get raw document information or low-level PDF properties                       | `GetPdfInformation` |
+| Get structured metadata such as title, author, page count, or encryption state | `GetPdfMetadata`    |
+| Repair a corrupted or damaged PDF                                              | `RepairPdf`         |
 
 ---
 
 ## GetPdfInformation
 
-Extract raw document information and metadata properties from a PDF. Returns a single string field (`Metadata Info`) containing the document details.
+`POST /api/v2/GetPdfInformation` — returns raw document information as a single metadata string.
 
-> **Note:** This endpoint uses title-case JSON keys (`"File Name"`, `"File Content"`) unlike most other PDF4me endpoints.
+**Docs:** https://docs.pdf4me.com/pdf4me-api/pdf/get-pdf-information.md
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/GetPdfInformation`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/pdf/get-pdf-information.md>
+> **Key-casing note:** this endpoint uses title-case request keys, not the usual camelCase `docName` and `docContent`.
 
-### Required Parameters
+| JSON Key       | Type          | Required | Allowed values / notes                                      |
+| -------------- | ------------- | -------- | ----------------------------------------------------------- |
+| `File Name`    | string        | Yes      | Source filename with `.pdf` extension, e.g. `document.pdf`. |
+| `File Content` | base64 string | Yes      | Base64 of the source PDF.                                   |
 
-| JSON Key       | Type   | Required | Notes                                                         |
-| -------------- | ------ | -------- | ------------------------------------------------------------- |
-| `File Name`    | String | ✅       | Source file name with `.pdf` extension, e.g. `"document.pdf"` |
-| `File Content` | Base64 | ✅       | Base64-encoded source PDF content                             |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -52,37 +49,26 @@ Extract raw document information and metadata properties from a PDF. Returns a s
 }
 ```
 
-### Response
-
-```json
-{
-  "Metadata Info": "Metadata from the input PDF file"
-}
-```
-
 **Response fields:**
 
-| Field           | Type   | Description                                                                                                                    |
-| --------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| `Metadata Info` | String | Raw document properties including author, title, subject, creation date, modification date, security settings, and permissions |
+| Field           | Type   | Description                                                                                          |
+| --------------- | ------ | ---------------------------------------------------------------------------------------------------- |
+| `Metadata Info` | string | Raw document properties including author, title, subject, dates, security settings, and permissions. |
 
 ---
 
 ## GetPdfMetadata
 
-Extract structured metadata and document properties from a PDF. Returns multiple typed fields for title, author, page count, encryption status, and more.
+`POST /api/v2/GetPdfMetadata` — returns structured metadata and document properties from a PDF.
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/GetPdfMetadata`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/pdf/get-pdf-metadata.md>
+**Docs:** https://docs.pdf4me.com/pdf4me-api/pdf/get-pdf-metadata.md
 
-### Required Parameters
+| JSON Key     | Type          | Required | Allowed values / notes                                      |
+| ------------ | ------------- | -------- | ----------------------------------------------------------- |
+| `docContent` | base64 string | Yes      | Base64 of the source PDF.                                   |
+| `docName`    | string        | Yes      | Source filename with `.pdf` extension, e.g. `document.pdf`. |
 
-| JSON Key     | Type   | Required | Notes                                                         |
-| ------------ | ------ | -------- | ------------------------------------------------------------- |
-| `docContent` | Base64 | ✅       | Base64-encoded source PDF content                             |
-| `docName`    | String | ✅       | Source file name with `.pdf` extension, e.g. `"document.pdf"` |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -91,42 +77,39 @@ Extract structured metadata and document properties from a PDF. Returns multiple
 }
 ```
 
-### Response Fields
+**Response fields:**
 
-| Field            | Type    | Description                                         |
-| ---------------- | ------- | --------------------------------------------------- |
-| `Title`          | String  | Document title                                      |
-| `Subject`        | String  | Document subject / description                      |
-| `Author`         | String  | Document author                                     |
-| `Creator`        | String  | Application used to create the document             |
-| `Producer`       | String  | Software used to produce the PDF                    |
-| `Page Count`     | Number  | Total number of pages                               |
-| `File Size`      | Number  | File size in bytes                                  |
-| `PDF Version`    | String  | PDF specification version, e.g. `"1.7"`             |
-| `Creation Date`  | String  | Document creation timestamp                         |
-| `Modified Date`  | String  | Last modification timestamp                         |
-| `Is Encrypted`   | Boolean | Whether the document is encrypted                   |
-| `Is Linearized`  | Boolean | Whether the document is optimised for fast web view |
-| `PDF Compliance` | String  | PDF/A or other compliance level                     |
-| `Is Signed`      | Boolean | Whether the document has a digital signature        |
+| Field            | Type    | Description                                          |
+| ---------------- | ------- | ---------------------------------------------------- |
+| `Title`          | string  | Document title.                                      |
+| `Subject`        | string  | Document subject or description.                     |
+| `Author`         | string  | Document author.                                     |
+| `Creator`        | string  | Application used to create the document.             |
+| `Producer`       | string  | Software used to produce the PDF.                    |
+| `Page Count`     | number  | Total number of pages.                               |
+| `File Size`      | number  | File size in bytes.                                  |
+| `PDF Version`    | string  | PDF specification version, e.g. `1.7`.               |
+| `Creation Date`  | string  | Document creation timestamp.                         |
+| `Modified Date`  | string  | Last modification timestamp.                         |
+| `Is Encrypted`   | boolean | Whether the document is encrypted.                   |
+| `Is Linearized`  | boolean | Whether the document is optimized for fast web view. |
+| `PDF Compliance` | string  | PDF/A or related compliance level.                   |
+| `Is Signed`      | boolean | Whether the document has a digital signature.        |
 
 ---
 
 ## RepairPdf
 
-Repair a corrupted or damaged PDF document and restore its integrity. Supports partial or full recovery depending on the extent of the damage.
+`POST /api/v2/RepairPdf` — repairs a corrupted or damaged PDF and returns a recovered file when possible.
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/RepairPdf`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/pdf/repair-pdf-document.md>
+**Docs:** https://docs.pdf4me.com/pdf4me-api/pdf/repair-pdf-document.md
 
-### Required Parameters
+| JSON Key     | Type          | Required | Allowed values / notes                                      |
+| ------------ | ------------- | -------- | ----------------------------------------------------------- |
+| `docContent` | base64 string | Yes      | Base64 of the corrupted PDF.                                |
+| `docName`    | string        | Yes      | Source filename with `.pdf` extension, e.g. `document.pdf`. |
 
-| JSON Key     | Type   | Required | Notes                                                         |
-| ------------ | ------ | -------- | ------------------------------------------------------------- |
-| `docContent` | Base64 | ✅       | Base64-encoded content of the corrupted PDF                   |
-| `docName`    | String | ✅       | Source file name with `.pdf` extension, e.g. `"document.pdf"` |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -135,10 +118,9 @@ Repair a corrupted or damaged PDF document and restore its integrity. Supports p
 }
 ```
 
-### Response
+---
 
-```json
-{
-  "File Content": "<base64 repaired PDF>"
-}
-```
+## See also
+
+- [`auth-and-conventions.md`](auth-and-conventions.md) — auth, base64 encoding, common response envelope, error codes, and async polling.
+- Docs index: https://docs.pdf4me.com/pdf4me-api/pdf/

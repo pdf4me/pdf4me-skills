@@ -1,64 +1,61 @@
-# PDF4me Security API Reference
+# Security — Parameter Reference
 
-The Security category provides endpoints for adding password protection to PDF documents and removing it — covering the full lifecycle of PDF access control.
+Parameter reference for every PDF4me **security** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, the common response envelope, error codes, and async polling, see [`auth-and-conventions.md`](auth-and-conventions.md).
 
-> All requests use `Authorization: Basic <api_key>` and `Content-Type: application/json`.  
-> Add `"async": true` to any payload to use asynchronous mode (202 + `Location` polling).
+All security requests use `POST https://api.pdf4me.com/api/v2/<Action>`.
 
-Full docs index: <https://docs.pdf4me.com/pdf4me-api/security/>
+Docs index: https://docs.pdf4me.com/pdf4me-api/security/
 
 ---
 
 ## Table of Contents
 
-1. [Protect](#protect)
-2. [Unlock](#unlock)
+- [Quick index — pick the right endpoint](#quick-index--pick-the-right-endpoint)
+- [Protect](#protect)
+- [Unlock](#unlock)
 
 ---
 
-## Quick Intent Index
+## Quick index — pick the right endpoint
 
-| What the user wants to do                              | Action                |
-| ------------------------------------------------------ | --------------------- |
-| Password-protect / encrypt a PDF                       | [`Protect`](#protect) |
-| Set permissions (print, copy, annotate, etc.) on a PDF | [`Protect`](#protect) |
-| Remove password protection from a PDF                  | [`Unlock`](#unlock)   |
-| Unlock a password-protected PDF                        | [`Unlock`](#unlock)   |
+| User intent                                                 | Action    |
+| ----------------------------------------------------------- | --------- |
+| Password-protect or encrypt a PDF                           | `Protect` |
+| Set permissions such as print, copy, annotate, or form fill | `Protect` |
+| Remove password protection from a PDF                       | `Unlock`  |
+| Unlock a password-protected PDF                             | `Unlock`  |
 
 ---
 
 ## Protect
 
-Apply password encryption and permission restrictions to a PDF document.
+`POST /api/v2/Protect` — applies password encryption and permission restrictions to a PDF.
 
-> **Note:** The payload uses camelCase keys (`docContent`, `docName`, `password`, `pdfPermission`) despite the docs referring to some fields with title-case labels.
+**Docs:** https://docs.pdf4me.com/pdf4me-api/security/protect-document.md
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/Protect`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/security/protect-document.md>
+> **Key-casing note:** despite some docs labels using title case, the payload keys here are camelCase.
 
-### Required Parameters
+| JSON Key        | Type          | Required | Allowed values / notes                                      |
+| --------------- | ------------- | -------- | ----------------------------------------------------------- |
+| `docContent`    | base64 string | Yes      | Base64 of the source PDF.                                   |
+| `docName`       | string        | Yes      | Source filename with `.pdf` extension, e.g. `document.pdf`. |
+| `password`      | string        | Yes      | Password to apply to the protected PDF.                     |
+| `pdfPermission` | string        | Yes      | One of the permission values listed below.                  |
 
-| JSON Key        | Type   | Required | Allowed values / Notes                                       |
-| --------------- | ------ | -------- | ------------------------------------------------------------ |
-| `docContent`    | Base64 | ✅       | Base64-encoded source PDF content                            |
-| `docName`       | String | ✅       | Source filename with `.pdf` extension, e.g. `"document.pdf"` |
-| `password`      | String | ✅       | Password to apply to the protected PDF, e.g. `"1234"`        |
-| `pdfPermission` | Enum   | ✅       | See permission values below                                  |
+**`pdfPermission` values:**
 
-**`pdfPermission` allowed values:**
+| Value                  | Description                |
+| ---------------------- | -------------------------- |
+| `All`                  | Grant all permissions.     |
+| `None`                 | Deny all permissions.      |
+| `Copy`                 | Allow copying content.     |
+| `Annotate`             | Allow annotations.         |
+| `Fill Forms`           | Allow form filling.        |
+| `Support Disabilities` | Allow accessibility tools. |
+| `Assemble`             | Allow document assembly.   |
+| `Digital Print`        | Allow digital printing.    |
 
-| Value                  | Description               |
-| ---------------------- | ------------------------- |
-| `All`                  | Grant all permissions     |
-| `None`                 | Deny all permissions      |
-| `Copy`                 | Allow copying content     |
-| `Annotate`             | Allow annotations         |
-| `Fill Forms`           | Allow form filling        |
-| `Support Disabilities` | Allow accessibility tools |
-| `Assemble`             | Allow document assembly   |
-| `Digital Print`        | Allow digital printing    |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -69,33 +66,21 @@ Apply password encryption and permission restrictions to a PDF document.
 }
 ```
 
-### Response
-
-```json
-{
-  "File Content": "<base64 protected PDF>",
-  "File Name": "Output file name from PDF4me protect action"
-}
-```
-
 ---
 
 ## Unlock
 
-Remove password protection from a PDF document to restore full access.
+`POST /api/v2/Unlock` — removes password protection from a PDF.
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/Unlock`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/security/unlock-pdf.md>
+**Docs:** https://docs.pdf4me.com/pdf4me-api/security/unlock-pdf.md
 
-### Required Parameters
+| JSON Key     | Type          | Required | Allowed values / notes                                      |
+| ------------ | ------------- | -------- | ----------------------------------------------------------- |
+| `docContent` | base64 string | Yes      | Base64 of the password-protected PDF.                       |
+| `docName`    | string        | Yes      | Source filename with `.pdf` extension, e.g. `document.pdf`. |
+| `password`   | string        | Yes      | Current password of the protected PDF.                      |
 
-| JSON Key     | Type   | Required | Notes                                                        |
-| ------------ | ------ | -------- | ------------------------------------------------------------ |
-| `docContent` | Base64 | ✅       | Base64-encoded content of the password-protected PDF         |
-| `docName`    | String | ✅       | Source filename with `.pdf` extension, e.g. `"document.pdf"` |
-| `password`   | String | ✅       | Current password of the protected PDF, e.g. `"1234"`         |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -105,12 +90,11 @@ Remove password protection from a PDF document to restore full access.
 }
 ```
 
-### Response
+**Notes:** The docs note that the unlock response contains only `File Content`, not a `File Name` field.
 
-```json
-{
-  "File Content": "<base64 unlocked PDF>"
-}
-```
+---
 
-> **Note:** Response contains only `File Content` — no `File Name` field is returned.
+## See also
+
+- [`auth-and-conventions.md`](auth-and-conventions.md) — auth, base64 encoding, common response envelope, error codes, and async polling.
+- Docs index: https://docs.pdf4me.com/pdf4me-api/security/

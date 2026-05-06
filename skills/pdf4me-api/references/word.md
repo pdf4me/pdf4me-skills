@@ -1,56 +1,64 @@
-# PDF4me Word API Reference
+# Word — Parameter Reference
 
-The Word category provides a comprehensive set of endpoints for manipulating Microsoft Word (.docx) documents — covering watermarks, page management, metadata, comparison, merging, splitting, text replacement, security, TOC management, and headers/footers.
+Parameter reference for every PDF4me **word** endpoint covered by this skill. This file documents the per-endpoint payload shapes — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, error handling, and general request conventions, see [`auth-and-conventions.md`](auth-and-conventions.md) where applicable.
 
-> **Base URL differs from other PDF4me categories:**  
-> `POST https://api.pdf4me.com/office/ApiV2Word/<ActionName>`  
-> Auth is still `Authorization: Basic <api_key>` and `Content-Type: application/json`.
+Most Word operations use the Office base path `POST https://api.pdf4me.com/office/ApiV2Word/<Action>`. The main exception in this file is `DisableTrackingChangesInWord`, which uses the standard `https://api.pdf4me.com/api/v2/<Action>` path.
 
-> **Standard response shape** (most endpoints):  
-> `{ "document": "<base64 .docx>", "fileName": "...", "success": true, "errorMessage": null }`  
-> The `document` field is a Base64-encoded Word file — **not** binary or `File Content`.
+Most Word endpoints return the Office-style response envelope:
 
-Full docs index: <https://docs.pdf4me.com/pdf4me-api/word/>
+```json
+{
+  "document": "<base64 .docx>",
+  "fileName": "output.docx",
+  "success": true,
+  "errorMessage": null
+}
+```
+
+The `document` field is base64-encoded Word content — not raw binary and not the usual `File Content` envelope used by many non-Office endpoints.
+
+Docs index: https://docs.pdf4me.com/pdf4me-api/word/
 
 ---
 
 ## Table of Contents
 
-1. [ExtractMetadata](#extractmetadata)
-2. [AddWatermark (image)](#addwatermark)
-3. [DeletePages](#deletepages)
-4. [AddTextWatermark](#addtextwatermark)
-5. [CompareDocuments](#comparedocuments)
-6. [MergeDocuments](#mergedocuments)
-7. [OptimizeDocument](#optimizedocument)
-8. [ReplaceText](#replacetext)
-9. [UpdateTableOfContents](#updatetableofcontents)
-10. [ReplaceTextWithImage](#replacetextwithimage)
-11. [ApplySecurity (Secure Document)](#applysecurity)
-12. [SplitDocument](#splitdocument)
-13. [UpdateHeadersAndFooters](#updateheadersandfooters)
-14. [DisableTrackingChangesInWord](#disabletrackingchangesinword)
+- [Quick index — pick the right endpoint](#quick-index--pick-the-right-endpoint)
+- [ExtractMetadata](#extractmetadata)
+- [AddWatermark](#addwatermark)
+- [DeletePages](#deletepages)
+- [AddTextWatermark](#addtextwatermark)
+- [CompareDocuments](#comparedocuments)
+- [MergeDocuments](#mergedocuments)
+- [OptimizeDocument](#optimizedocument)
+- [ReplaceText](#replacetext)
+- [UpdateTableOfContents](#updatetableofcontents)
+- [ReplaceTextWithImage](#replacetextwithimage)
+- [ApplySecurity](#applysecurity)
+- [SplitDocument](#splitdocument)
+- [UpdateHeadersAndFooters](#updateheadersandfooters)
+- [DisableTrackingChangesInWord](#disabletrackingchangesinword)
 
 ---
 
-## Quick Intent Index
+## Quick index — pick the right endpoint
 
-| What the user wants to do                                   | Action                                                          |
-| ----------------------------------------------------------- | --------------------------------------------------------------- |
-| Extract metadata / document properties from a Word file     | [`ExtractMetadata`](#extractmetadata)                           |
-| Add an image watermark to a Word document                   | [`AddWatermark`](#addwatermark)                                 |
-| Delete pages from a Word document                           | [`DeletePages`](#deletepages)                                   |
-| Add a text watermark to a Word document                     | [`AddTextWatermark`](#addtextwatermark)                         |
-| Compare two Word documents and track changes                | [`CompareDocuments`](#comparedocuments)                         |
-| Merge / combine multiple Word documents into one            | [`MergeDocuments`](#mergedocuments)                             |
-| Compress or reduce the file size of a Word document         | [`OptimizeDocument`](#optimizedocument)                         |
-| Find and replace text in a Word document                    | [`ReplaceText`](#replacetext)                                   |
-| Update or generate a Table of Contents in a Word document   | [`UpdateTableOfContents`](#updatetableofcontents)               |
-| Replace a text placeholder with an image in a Word document | [`ReplaceTextWithImage`](#replacetextwithimage)                 |
-| Password-protect or restrict editing of a Word document     | [`ApplySecurity`](#applysecurity)                               |
-| Split a Word document into multiple parts                   | [`SplitDocument`](#splitdocument)                               |
-| Add or update headers and footers in a Word document        | [`UpdateHeadersAndFooters`](#updateheadersandfooters)           |
-| Disable / turn off change tracking in a Word document       | [`DisableTrackingChangesInWord`](#disabletrackingchangesinword) |
+| User intent                                              | Action                         |
+| -------------------------------------------------------- | ------------------------------ |
+| Extract metadata or document properties from a Word file | `ExtractMetadata`              |
+| Add an image watermark to a Word document                | `AddWatermark`                 |
+| Delete pages from a Word document                        | `DeletePages`                  |
+| Add a text watermark to a Word document                  | `AddTextWatermark`             |
+| Compare two Word documents and track changes             | `CompareDocuments`             |
+| Merge multiple Word documents into one                   | `MergeDocuments`               |
+| Compress or reduce the file size of a Word document      | `OptimizeDocument`             |
+| Find and replace text in a Word document                 | `ReplaceText`                  |
+| Update or generate a table of contents                   | `UpdateTableOfContents`        |
+| Replace a text placeholder with an image                 | `ReplaceTextWithImage`         |
+| Password-protect or restrict editing of a Word document  | `ApplySecurity`                |
+| Split a Word document into multiple parts                | `SplitDocument`                |
+| Add or update headers and footers in a Word document     | `UpdateHeadersAndFooters`      |
+| Disable change tracking in a Word document               | `DisableTrackingChangesInWord` |
 
 ---
 

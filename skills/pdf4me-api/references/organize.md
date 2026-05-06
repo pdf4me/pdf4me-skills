@@ -1,52 +1,49 @@
-# PDF4me Organize API Reference
+# Organize — Parameter Reference
 
-The Organize category provides endpoints for managing pages within a PDF — deleting blank or specific pages, extracting pages into a new document, and rotating individual pages or an entire document.
+Parameter reference for every PDF4me **organize** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, the common response envelope, error codes, and async polling, see [`auth-and-conventions.md`](auth-and-conventions.md).
 
-> All requests use `Authorization: Basic <api_key>` and `Content-Type: application/json`.  
-> Add `"async": true` to any payload to use asynchronous mode (202 + `Location` polling).
+All organize requests use `POST https://api.pdf4me.com/api/v2/<Action>`.
 
-Full docs index: <https://docs.pdf4me.com/pdf4me-api/organize/>
+Docs index: https://docs.pdf4me.com/pdf4me-api/organize/
 
 ---
 
 ## Table of Contents
 
-1. [DeleteBlankPages](#deleteblankpages)
-2. [DeletePages](#deletepages)
-3. [ExtractPages](#extractpages)
-4. [RotatePage](#rotatepage)
-5. [RotateDocument](#rotatedocument)
+- [Quick index — pick the right endpoint](#quick-index--pick-the-right-endpoint)
+- [DeleteBlankPages](#deleteblankpages)
+- [DeletePages](#deletepages)
+- [ExtractPages](#extractpages)
+- [RotatePage](#rotatepage)
+- [RotateDocument](#rotatedocument)
 
 ---
 
-## Quick Intent Index
+## Quick index — pick the right endpoint
 
-| What the user wants to do                           | Action                                  |
-| --------------------------------------------------- | --------------------------------------- |
-| Remove blank / empty pages from a PDF automatically | [`DeleteBlankPages`](#deleteblankpages) |
-| Delete specific pages by number or range            | [`DeletePages`](#deletepages)           |
-| Extract / pull out specific pages into a new PDF    | [`ExtractPages`](#extractpages)         |
-| Rotate specific pages within a PDF                  | [`RotatePage`](#rotatepage)             |
-| Rotate all pages in an entire PDF document          | [`RotateDocument`](#rotatedocument)     |
+| User intent                                          | Action             |
+| ---------------------------------------------------- | ------------------ |
+| Remove blank or empty pages from a PDF automatically | `DeleteBlankPages` |
+| Delete specific pages by number or range             | `DeletePages`      |
+| Extract specific pages into a new PDF                | `ExtractPages`     |
+| Rotate specific pages within a PDF                   | `RotatePage`       |
+| Rotate all pages in an entire PDF                    | `RotateDocument`   |
 
 ---
 
 ## DeleteBlankPages
 
-Automatically detect and remove blank pages from a PDF based on a selected deletion criterion.
+`POST /api/v2/DeleteBlankPages` — removes blank pages from a PDF based on whether pages contain text, images, or both.
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/DeleteBlankPages`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/organize/delete-blank-pages-from-pdf.md>
+**Docs:** https://docs.pdf4me.com/pdf4me-api/organize/delete-blank-pages-from-pdf.md
 
-### Required Parameters
+| JSON Key           | Type          | Required | Allowed values / notes                                      |
+| ------------------ | ------------- | -------- | ----------------------------------------------------------- |
+| `docContent`       | base64 string | Yes      | Base64 of the source PDF.                                   |
+| `docName`          | string        | Yes      | Source filename with `.pdf` extension, e.g. `document.pdf`. |
+| `deletePageOption` | string        | Yes      | `NoTextNoImages`, `NoText`, or `NoImages`.                  |
 
-| JSON Key           | Type   | Required | Allowed Values / Notes                                                                                                                                                                                        |
-| ------------------ | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `docContent`       | Base64 | ✅       | Base64-encoded source PDF content                                                                                                                                                                             |
-| `docName`          | String | ✅       | Source file name, e.g. `"document.pdf"`                                                                                                                                                                       |
-| `deletePageOption` | String | ✅       | `NoTextNoImages` — remove pages with no text and no images (most thorough) · `NoText` — remove pages with no text (keeps image-only pages) · `NoImages` — remove pages with no images (keeps text-only pages) |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -56,47 +53,29 @@ Automatically detect and remove blank pages from a PDF based on a selected delet
 }
 ```
 
-### Response
-
-```json
-{
-  "File Content": "<base64 cleaned PDF>"
-}
-```
+**Notes:** `NoTextNoImages` is the strictest blank-page rule. Use `NoText` if image-only pages should be preserved, and `NoImages` if text-only pages should be preserved.
 
 ---
 
 ## DeletePages
 
-Delete specific pages from a PDF by page number, range, or a combination of both.
+`POST /api/v2/DeletePages` — deletes one or more pages from a PDF using a page-number string.
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/DeletePages`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/organize/delete-pages.md>
+**Docs:** https://docs.pdf4me.com/pdf4me-api/organize/delete-pages.md
 
-### Required Parameters
+| JSON Key      | Type          | Required | Allowed values / notes                                                                 |
+| ------------- | ------------- | -------- | -------------------------------------------------------------------------------------- |
+| `docName`     | string        | Yes      | Source filename with `.pdf` extension, e.g. `document.pdf`.                            |
+| `docContent`  | base64 string | Yes      | Base64 of the source PDF.                                                              |
+| `pageNumbers` | string        | Yes      | Page selector like `"1,3,5"`, `"1-5,10-15"`, or `"1,3-7,10"`. Page indexes start at 1. |
 
-| JSON Key      | Type   | Required | Allowed Values / Notes                                                                                                    |
-| ------------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `docName`     | String | ✅       | Source file name, e.g. `"document.pdf"`                                                                                   |
-| `docContent`  | Base64 | ✅       | Base64-encoded source PDF content                                                                                         |
-| `pageNumbers` | String | ✅       | Pages to delete. Supports: individual pages `"1,3,5"`, ranges `"1-5,10-15"`, mixed `"1,3-7,10"`. Page indices start at 1. |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
   "docName": "document.pdf",
   "docContent": "Please put PDF base64 content",
   "pageNumbers": "1,3,5"
-}
-```
-
-### Response
-
-```json
-{
-  "File Content": "<base64 processed PDF>",
-  "File Name": "document.pdf"
 }
 ```
 
@@ -104,20 +83,17 @@ Delete specific pages from a PDF by page number, range, or a combination of both
 
 ## ExtractPages
 
-Extract specific pages from a PDF into a new document, by page number, range, or a combination.
+`POST /api/v2/ExtractPages` — extracts one or more specific pages into a new PDF.
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/ExtractPages`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/organize/extract-pages.md>
+**Docs:** https://docs.pdf4me.com/pdf4me-api/organize/extract-pages.md
 
-### Required Parameters
+| JSON Key      | Type          | Required | Allowed values / notes                                                                 |
+| ------------- | ------------- | -------- | -------------------------------------------------------------------------------------- |
+| `docContent`  | base64 string | Yes      | Base64 of the source PDF.                                                              |
+| `docName`     | string        | Yes      | Source filename with `.pdf` extension, e.g. `document.pdf`.                            |
+| `pageNumbers` | string        | Yes      | Page selector like `"1,3,5"`, `"1-5,10-15"`, or `"1,3-7,10"`. Page indexes start at 1. |
 
-| JSON Key      | Type   | Required | Allowed Values / Notes                                                                                                                     |
-| ------------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `docContent`  | Base64 | ✅       | Base64-encoded source PDF content                                                                                                          |
-| `docName`     | String | ✅       | Source file name, e.g. `"document.pdf"`                                                                                                    |
-| `pageNumbers` | String | ✅       | Pages to extract. Supports: individual pages `"1,3,5"`, ranges `"1-5,10-15"`, mixed `"1,3-7,10"`. Page indices start at 1. Default: `"1"`. |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -127,34 +103,22 @@ Extract specific pages from a PDF into a new document, by page number, range, or
 }
 ```
 
-### Response
-
-```json
-{
-  "File Content": "<base64 extracted PDF>",
-  "File Name": "document.pdf"
-}
-```
-
 ---
 
 ## RotatePage
 
-Rotate one or more specific pages within a PDF by a given angle. The rest of the document is unchanged.
+`POST /api/v2/RotatePage` — rotates selected pages inside a PDF while leaving the rest of the document unchanged.
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/RotatePage`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/organize/rotate-page.md>
+**Docs:** https://docs.pdf4me.com/pdf4me-api/organize/rotate-page.md
 
-### Required Parameters
+| JSON Key       | Type          | Required | Allowed values / notes                                                                 |
+| -------------- | ------------- | -------- | -------------------------------------------------------------------------------------- |
+| `docContent`   | base64 string | Yes      | Base64 of the source PDF.                                                              |
+| `docName`      | string        | Yes      | Source filename with `.pdf` extension, e.g. `document.pdf`.                            |
+| `rotationType` | string        | Yes      | `90`, `180`, `270`, or `-90`.                                                          |
+| `pages`        | string        | Yes      | Page selector like `"1,3,5"`, `"1-5,10-15"`, or `"1,3-7,10"`. Page indexes start at 1. |
 
-| JSON Key       | Type   | Required | Allowed Values / Notes                                                                                                                    |
-| -------------- | ------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `docContent`   | Base64 | ✅       | Base64-encoded source PDF content                                                                                                         |
-| `docName`      | String | ✅       | Source file name, e.g. `"document.pdf"`                                                                                                   |
-| `rotationType` | String | ✅       | `90` — 90° clockwise · `180` — 180° · `270` — 270° clockwise · `-90` — 90° counter-clockwise                                              |
-| `pages`        | String | ✅       | Pages to rotate. Supports: individual pages `"1,3,5"`, ranges `"1-5,10-15"`, mixed `"1,3-7,10"`. Page indices start at 1. Default: `"1"`. |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -165,33 +129,21 @@ Rotate one or more specific pages within a PDF by a given angle. The rest of the
 }
 ```
 
-### Response
-
-```json
-{
-  "File Content": "<base64 rotated PDF>",
-  "File Name": "document.pdf"
-}
-```
-
 ---
 
 ## RotateDocument
 
-Rotate all pages in an entire PDF document by a given angle.
+`POST /api/v2/RotateDocument` — rotates all pages in a PDF by the same angle.
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/RotateDocument`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/organize/rotate-document.md>
+**Docs:** https://docs.pdf4me.com/pdf4me-api/organize/rotate-document.md
 
-### Required Parameters
+| JSON Key       | Type          | Required | Allowed values / notes                                      |
+| -------------- | ------------- | -------- | ----------------------------------------------------------- |
+| `docContent`   | base64 string | Yes      | Base64 of the source PDF.                                   |
+| `docName`      | string        | Yes      | Source filename with `.pdf` extension, e.g. `document.pdf`. |
+| `rotationType` | string        | Yes      | `90`, `180`, `270`, or `-90`.                               |
 
-| JSON Key       | Type   | Required | Allowed Values / Notes                                                                       |
-| -------------- | ------ | -------- | -------------------------------------------------------------------------------------------- |
-| `docContent`   | Base64 | ✅       | Base64-encoded source PDF content                                                            |
-| `docName`      | String | ✅       | Source file name, e.g. `"document.pdf"`                                                      |
-| `rotationType` | String | ✅       | `90` — 90° clockwise · `180` — 180° · `270` — 270° clockwise · `-90` — 90° counter-clockwise |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -201,11 +153,9 @@ Rotate all pages in an entire PDF document by a given angle.
 }
 ```
 
-### Response
+---
 
-```json
-{
-  "File Content": "<base64 rotated PDF>",
-  "File Name": "document.pdf"
-}
-```
+## See also
+
+- [`auth-and-conventions.md`](auth-and-conventions.md) — auth, base64 encoding, common response envelope, error codes, and async polling.
+- Docs index: https://docs.pdf4me.com/pdf4me-api/organize/

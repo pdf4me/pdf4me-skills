@@ -1,53 +1,50 @@
-# PDF4me Merge & Split API Reference
+# Merge & Split — Parameter Reference
 
-The Merge & Split category provides endpoints for combining multiple PDFs into one, layering PDFs on top of each other, and splitting a single PDF into multiple files — by page number, barcode, Swiss QR code, or text pattern.
+Parameter reference for every PDF4me **merge-split** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, the common response envelope, error codes, and async polling, see [`auth-and-conventions.md`](auth-and-conventions.md).
 
-> All requests use `Authorization: Basic <api_key>` and `Content-Type: application/json`.  
-> Most endpoints accept `async: true` for 202 + `Location` polling. Add `"async": true` to any payload to use asynchronous mode.
+All merge and split requests use `POST https://api.pdf4me.com/api/v2/<Action>`, though a few split endpoints use non-standard key casing or `_old` in the action path.
 
-Full docs index: <https://docs.pdf4me.com/pdf4me-api/merge-split/>
+Docs index: https://docs.pdf4me.com/pdf4me-api/merge-split/
 
 ---
 
 ## Table of Contents
 
-1. [Merge](#merge)
-2. [MergeOverlay](#mergeoverlay)
-3. [SplitPDF](#splitpdf)
-4. [SplitPdfByBarcode](#splitpdfbybarcode)
-5. [SplitPdfBySwissQR](#splitpdfbyswissqr)
-6. [SplitByText](#splitbytext)
+- [Quick index — pick the right endpoint](#quick-index--pick-the-right-endpoint)
+- [Merge](#merge)
+- [MergeOverlay](#mergeoverlay)
+- [SplitPDF](#splitpdf)
+- [SplitPdfByBarcode](#splitpdfbybarcode)
+- [SplitPdfBySwissQR](#splitpdfbyswissqr)
+- [SplitByText](#splitbytext)
 
 ---
 
-## Quick Intent Index
+## Quick index — pick the right endpoint
 
-| What the user wants to do                                | Action                                    |
-| -------------------------------------------------------- | ----------------------------------------- |
-| Merge / combine multiple PDFs into one                   | [`Merge`](#merge)                         |
-| Overlay / layer one PDF on top of another                | [`MergeOverlay`](#mergeoverlay)           |
-| Split a PDF by page number, range, or recurring interval | [`SplitPDF`](#splitpdf)                   |
-| Split a PDF at pages that contain a barcode value        | [`SplitPdfByBarcode`](#splitpdfbybarcode) |
-| Split a PDF at pages that contain a Swiss QR bill code   | [`SplitPdfBySwissQR`](#splitpdfbyswissqr) |
-| Split a PDF at pages that contain specific text          | [`SplitByText`](#splitbytext)             |
+| User intent                                              | Action              |
+| -------------------------------------------------------- | ------------------- |
+| Merge multiple PDFs into one                             | `Merge`             |
+| Overlay one PDF on top of another                        | `MergeOverlay`      |
+| Split a PDF by page number, range, or recurring interval | `SplitPDF`          |
+| Split a PDF at pages that contain a barcode value        | `SplitPdfByBarcode` |
+| Split a PDF at pages that contain a Swiss QR bill code   | `SplitPdfBySwissQR` |
+| Split a PDF at pages that contain specific text          | `SplitByText`       |
 
 ---
 
 ## Merge
 
-Merge multiple PDF files into a single consolidated PDF document.
+`POST /api/v2/Merge` — merges multiple PDFs into one output document.
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/Merge`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/merge-split/merge.md>
+**Docs:** https://docs.pdf4me.com/pdf4me-api/merge-split/merge.md
 
-### Required Parameters
+| JSON Key     | Type                    | Required | Allowed values / notes                    |
+| ------------ | ----------------------- | -------- | ----------------------------------------- |
+| `docContent` | array of base64 strings | Yes      | Base64-encoded PDF inputs in merge order. |
+| `docName`    | string                  | Yes      | Output filename, e.g. `output.pdf`.       |
 
-| JSON Key     | Type            | Required | Notes                                                                                   |
-| ------------ | --------------- | -------- | --------------------------------------------------------------------------------------- |
-| `docContent` | Array of Base64 | ✅       | Array of base64-encoded PDF file contents — one entry per file to merge, in merge order |
-| `docName`    | String          | ✅       | Output file name, e.g. `"output.pdf"`                                                   |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -59,34 +56,22 @@ Merge multiple PDF files into a single consolidated PDF document.
 }
 ```
 
-### Response
-
-```json
-{
-  "File Content": "<base64 merged PDF>",
-  "File Name": "output.pdf"
-}
-```
-
 ---
 
 ## MergeOverlay
 
-Merge two PDF files by layering one directly on top of the other (overlay/stamp). The base document is the bottom layer; the layer document is placed on top.
+`POST /api/v2/MergeOverlay` — overlays one PDF on top of another, using one as the base layer and one as the top layer.
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/MergeOverlay`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/merge-split/merge-overlay.md>
+**Docs:** https://docs.pdf4me.com/pdf4me-api/merge-split/merge-overlay.md
 
-### Required Parameters
+| JSON Key          | Type          | Required | Allowed values / notes                    |
+| ----------------- | ------------- | -------- | ----------------------------------------- |
+| `baseDocContent`  | base64 string | Yes      | Base64 of the base PDF.                   |
+| `baseDocName`     | string        | Yes      | Base PDF filename, e.g. `base.pdf`.       |
+| `layerDocContent` | base64 string | Yes      | Base64 of the overlay PDF.                |
+| `layerDocName`    | string        | Yes      | Overlay PDF filename, e.g. `overlay.pdf`. |
 
-| JSON Key          | Type   | Required | Notes                                             |
-| ----------------- | ------ | -------- | ------------------------------------------------- |
-| `baseDocContent`  | Base64 | ✅       | Base64-encoded content of the base (bottom) PDF   |
-| `baseDocName`     | String | ✅       | Filename of the base PDF, e.g. `"base.pdf"`       |
-| `layerDocContent` | Base64 | ✅       | Base64-encoded content of the overlay (top) PDF   |
-| `layerDocName`    | String | ✅       | Filename of the overlay PDF, e.g. `"overlay.pdf"` |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -97,51 +82,34 @@ Merge two PDF files by layering one directly on top of the other (overlay/stamp)
 }
 ```
 
-### Response
-
-```json
-{
-  "File Content": "<base64 merged PDF>",
-  "File Name": "output.pdf"
-}
-```
-
 ---
 
 ## SplitPDF
 
-Split a PDF into multiple files based on page numbers, recurring page intervals, page ranges, or a custom page sequence.
+`POST /api/v2/SplitPDF` — splits a PDF by a recurring page interval, a single break page, a split sequence, or explicit page ranges.
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/SplitPDF`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/merge-split/split-pdf.md>
+**Docs:** https://docs.pdf4me.com/pdf4me-api/merge-split/split-pdf.md
 
-### Required Parameters
+| JSON Key            | Type             | Required    | Allowed values / notes                                                          |
+| ------------------- | ---------------- | ----------- | ------------------------------------------------------------------------------- |
+| `docContent`        | base64 string    | Yes         | Base64 of the source PDF.                                                       |
+| `docName`           | string           | Yes         | Source filename, e.g. `document.pdf`.                                           |
+| `splitAction`       | string           | Yes         | `RecurringSplitAfterPage`, `SplitAfterPage`, `SplitSequence`, or `SplitRanges`. |
+| `fileNaming`        | string           | Yes         | Output naming strategy, e.g. `NameAsPerOrder`.                                  |
+| `splitActionNumber` | number           | Conditional | Used with `RecurringSplitAfterPage` and `SplitAfterPage`.                       |
+| `splitSequence`     | array of numbers | Conditional | Used with `SplitSequence`, e.g. `[1, 3, 8]`.                                    |
+| `splitRanges`       | string           | Conditional | Used with `SplitRanges`, e.g. `1-4` or `10-21`.                                 |
 
-| JSON Key      | Type   | Required | Allowed Values / Notes                                                                           |
-| ------------- | ------ | -------- | ------------------------------------------------------------------------------------------------ |
-| `docContent`  | Base64 | ✅       | Base64-encoded source PDF content                                                                |
-| `docName`     | String | ✅       | Source file name, e.g. `"document.pdf"`                                                          |
-| `splitAction` | String | ✅       | `RecurringSplitAfterPage` · `SplitAfterPage` · `SplitSequence` · `SplitRanges` — see notes below |
-| `fileNaming`  | String | ✅       | Naming convention for output files, e.g. `"NameAsPerOrder"`                                      |
+**`splitAction` behavior:**
 
-### splitAction Behaviour
+| Value                     | Behavior                                              |
+| ------------------------- | ----------------------------------------------------- |
+| `RecurringSplitAfterPage` | Split every `N` pages using `splitActionNumber`.      |
+| `SplitAfterPage`          | Split once after page `N` using `splitActionNumber`.  |
+| `SplitSequence`           | Split at specific page numbers using `splitSequence`. |
+| `SplitRanges`             | Extract one or more page ranges using `splitRanges`.  |
 
-| Value                     | Behaviour                                                                                   |
-| ------------------------- | ------------------------------------------------------------------------------------------- |
-| `RecurringSplitAfterPage` | Split every N pages. Set `splitActionNumber` to N. A 21-page PDF with N=4 → 6 output files. |
-| `SplitAfterPage`          | Split once after page N. Set `splitActionNumber` to N. Always produces 2 output files.      |
-| `SplitSequence`           | Split at specific page numbers. Set `splitSequence` to an array, e.g. `[1, 3, 8]`.          |
-| `SplitRanges`             | Extract one or more page ranges. Set `splitRanges` to a string, e.g. `"1-4"` or `"10-21"`.  |
-
-### Optional / Conditional Parameters
-
-| JSON Key            | Type            | Default | Notes                                                                                  |
-| ------------------- | --------------- | ------- | -------------------------------------------------------------------------------------- |
-| `splitActionNumber` | Number          | —       | Page interval or page number; used with `RecurringSplitAfterPage` and `SplitAfterPage` |
-| `splitSequence`     | Array of Number | —       | Page split points; used with `SplitSequence`                                           |
-| `splitRanges`       | String          | —       | Page range string, e.g. `"1-4"`; used with `SplitRanges`                               |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -153,41 +121,30 @@ Split a PDF into multiple files based on page numbers, recurring page intervals,
 }
 ```
 
-### Response
-
-```json
-{
-  "splited Documents": [ ... ],
-  "File Name": "output.pdf",
-  "File Content": "<base64>"
-}
-```
+**Notes:** The split response uses the API’s documented spelling `splited Documents`.
 
 ---
 
 ## SplitPdfByBarcode
 
-Split a PDF into multiple files at pages where a specified barcode value is found.
+`POST /api/v2/SplitPdfByBarcode_old` — splits a PDF at pages where a specified barcode value is found.
 
-> **Note:** The endpoint path contains `_old` as a suffix — this is correct and required.
+**Docs:** https://docs.pdf4me.com/pdf4me-api/merge-split/split-by-barcode.md
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/SplitPdfByBarcode_old`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/merge-split/split-by-barcode.md>
+> **Path note:** the `_old` suffix in the action path is part of the documented endpoint name.
 
-### Required Parameters
+| JSON Key                                       | Type          | Required | Allowed values / notes                                  |
+| ---------------------------------------------- | ------------- | -------- | ------------------------------------------------------- |
+| `DocContent`                                   | base64 string | Yes      | Base64 of the source PDF.                               |
+| `DocName`                                      | string        | Yes      | Source filename, e.g. `document.pdf`.                   |
+| `Barcode String`                               | string        | Yes      | Barcode text or pattern to search for.                  |
+| `Barcode Filter`                               | string        | Yes      | `Contains`, `Equals`, `StartsWith`, or `EndsWith`.      |
+| `Barcode Type`                                 | string        | Yes      | Barcode format such as `Code128`, `QRCode`, or `EAN13`. |
+| `Split Barcode Page`                           | string        | Yes      | `Before` or `After`.                                    |
+| `Combine Pages With Same Consecutive Barcodes` | boolean       | Yes      | `true` to group consecutive identical barcodes.         |
+| `Pdf Render Dpi`                               | string        | Yes      | Render DPI for recognition, e.g. `300`.                 |
 
-| JSON Key                                       | Type    | Required | Allowed Values / Notes                                                                                               |
-| ---------------------------------------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
-| `DocContent`                                   | Base64  | ✅       | Base64-encoded source PDF content                                                                                    |
-| `DocName`                                      | String  | ✅       | Source file name, e.g. `"document.pdf"`                                                                              |
-| `Barcode String`                               | String  | ✅       | The barcode text/pattern to search for, e.g. `"barcode_text"`                                                        |
-| `Barcode Filter`                               | Enum    | ✅       | `Contains` · `Equals` · `StartsWith` · `EndsWith`                                                                    |
-| `Barcode Type`                                 | String  | ✅       | Barcode format, e.g. `"Code128"`, `"QRCode"`, `"EAN13"`                                                              |
-| `Split Barcode Page`                           | String  | ✅       | `Before` — split before the barcode page · `After` — split after the barcode page                                    |
-| `Combine Pages With Same Consecutive Barcodes` | Boolean | ✅       | `true` to group consecutive pages with identical barcodes into one output file; `false` to split at every occurrence |
-| `Pdf Render Dpi`                               | String  | ✅       | DPI for rendering during barcode recognition, e.g. `"300"` — higher = better accuracy, slower processing             |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -202,38 +159,26 @@ Split a PDF into multiple files at pages where a specified barcode value is foun
 }
 ```
 
-### Response
-
-```json
-{
-  "File Content": "<base64 split PDF>",
-  "File Name": "document.pdf"
-}
-```
-
 ---
 
 ## SplitPdfBySwissQR
 
-Split a PDF into multiple files at pages that contain a Swiss QR bill (payment slip). Commonly used to separate Swiss QR-coded invoices.
+`POST /api/v2/SplitPdfByBarcode` — splits a PDF at pages that contain a Swiss QR bill.
 
-> **Note:** Despite the different purpose, this endpoint shares the same path as the generic barcode splitter — `/api/v2/SplitPdfByBarcode` (without the `_old` suffix).
+**Docs:** https://docs.pdf4me.com/pdf4me-api/merge-split/split-pdf-by-swiss-qr.md
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/SplitPdfByBarcode`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/merge-split/split-pdf-by-swiss-qr.md>
+> **Path note:** despite the different behavior, this endpoint uses the `SplitPdfByBarcode` path without the `_old` suffix.
 
-### Required Parameters
+| JSON Key                           | Type          | Required | Allowed values / notes                                     |
+| ---------------------------------- | ------------- | -------- | ---------------------------------------------------------- |
+| `File Content`                     | base64 string | Yes      | Base64 of the source PDF.                                  |
+| `File Name`                        | string        | Yes      | Source filename, e.g. `document.pdf`.                      |
+| `Split QR Page`                    | string        | Yes      | `After` or `Before`.                                       |
+| `PDF Render DPI`                   | string        | Yes      | `100`, `150`, `200`, or `250`.                             |
+| `Combine Pages With Same Barcodes` | boolean       | Yes      | `true` to merge consecutive pages with identical QR codes. |
+| `Return as Zip`                    | boolean       | Yes      | `true` to return all split files in a ZIP archive.         |
 
-| JSON Key                           | Type    | Required | Allowed Values / Notes                                                                                                                 |
-| ---------------------------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `File Content`                     | Base64  | ✅       | Base64-encoded source PDF content                                                                                                      |
-| `File Name`                        | String  | ✅       | Source file name, e.g. `"document.pdf"`                                                                                                |
-| `Split QR Page`                    | Enum    | ✅       | `After` — split after the QR page · `Before` — split before the QR page (the QR page becomes the first page of the resulting document) |
-| `PDF Render DPI`                   | Enum    | ✅       | `100` · `150` · `200` · `250` — rendering resolution for QR recognition; higher = better accuracy                                      |
-| `Combine Pages With Same Barcodes` | Boolean | ✅       | `true` to merge consecutive pages with identical QR codes into one document                                                            |
-| `Return as Zip`                    | Boolean | ✅       | `true` to receive all split files packaged in a ZIP archive                                                                            |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -246,35 +191,23 @@ Split a PDF into multiple files at pages that contain a Swiss QR bill (payment s
 }
 ```
 
-### Response
-
-```json
-{
-  "File Content": "<base64 split PDF or ZIP>",
-  "File Name": "document.pdf"
-}
-```
-
 ---
 
 ## SplitByText
 
-Split a PDF into multiple files at pages that contain a specific text string or pattern.
+`POST /api/v2/SplitByText` — splits a PDF when matching text is found on a page.
 
-**Endpoint:** `POST https://api.pdf4me.com/api/v2/SplitByText`  
-**Docs:** <https://docs.pdf4me.com/pdf4me-api/merge-split/split-pdf-by-text.md>
+**Docs:** https://docs.pdf4me.com/pdf4me-api/merge-split/split-pdf-by-text.md
 
-### Required Parameters
+| JSON Key        | Type          | Required | Allowed values / notes                             |
+| --------------- | ------------- | -------- | -------------------------------------------------- |
+| `docContent`    | base64 string | Yes      | Base64 of the source PDF.                          |
+| `docName`       | string        | Yes      | Source filename, e.g. `document.pdf`.              |
+| `text`          | string        | Yes      | Text string or pattern to search for on each page. |
+| `splitTextPage` | string        | Yes      | `before` or `after`.                               |
+| `fileNaming`    | string        | Yes      | Output naming strategy, e.g. `NameAsPerOrder`.     |
 
-| JSON Key        | Type   | Required | Allowed Values / Notes                                                              |
-| --------------- | ------ | -------- | ----------------------------------------------------------------------------------- |
-| `docContent`    | Base64 | ✅       | Base64-encoded source PDF content                                                   |
-| `docName`       | String | ✅       | Source file name, e.g. `"document.pdf"`                                             |
-| `text`          | String | ✅       | The text string or pattern to search for on each page, e.g. `"Chapter 1"`           |
-| `splitTextPage` | String | ✅       | `before` — split before the matching page · `after` — split after the matching page |
-| `fileNaming`    | String | ✅       | Naming convention for output files, e.g. `"NameAsPerOrder"`                         |
-
-### Example Payload
+**Example payload:**
 
 ```json
 {
@@ -286,11 +219,9 @@ Split a PDF into multiple files at pages that contain a specific text string or 
 }
 ```
 
-### Response
+---
 
-```json
-{
-  "File Content": "<base64 split PDF>",
-  "File Name": "output.pdf"
-}
-```
+## See also
+
+- [`auth-and-conventions.md`](auth-and-conventions.md) — auth, base64 encoding, common response envelope, error codes, and async polling.
+- Docs index: https://docs.pdf4me.com/pdf4me-api/merge-split/
