@@ -492,5 +492,5 @@ The three PDF→Office endpoints (`ConvertPdfToWord`, `ConvertPdfToExcel`, `Conv
 ## See also
 
 - [`auth-and-conventions.md`](auth-and-conventions.md) — auth, base64 encoding, response envelope, error codes.
-- [`../examples/convert-to-pdf-sync.py`](../examples/convert-to-pdf-sync.py) — minimal sync call.
+- [`../examples/convert-to-pdf.py`](../examples/convert-to-pdf.py) — minimal sync call.
 - Docs index: https://docs.pdf4me.com/pdf4me-api/convert/
