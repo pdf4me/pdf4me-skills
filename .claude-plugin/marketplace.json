@@ -1,0 +1,13 @@
+{
+  "name": "pdf4me-skills",
+  "owner": {
+    "name": "PDF4me"
+  },
+  "plugins": [
+    {
+      "name": "pdf4me-api",
+      "source": "./",
+      "description": "Skills for building applications with the pdf4me REST API. Covers document conversion, merging/splitting, OCR, text extraction, editing, and security operations."
+    }
+  ]
+}

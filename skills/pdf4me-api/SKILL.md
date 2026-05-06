@@ -1,0 +1,42 @@
+---
+name: pdf4me-api
+description: >
+  Use this skill whenever the user wants to perform any PDF, Word, Excel, or image processing task or ask about using pdf4me —
+  such as converting documents, merging or splitting files, compressing PDFs, adding watermarks,
+  extracting text or tables, running OCR, generating or reading barcodes and QR codes, handling forms,
+  automating Excel operations, securing documents, or any other document manipulation task.
+  Also use it when the user explicitly mentions PDF4me, wants to integrate PDF4me into an application,
+  or call PDF4me API endpoints. This skill covers all PDF4me operation categories — conversion,
+  editing, merging, splitting, OCR, extraction, image processing, barcode and QR code generation,
+  Excel automation, form handling, Word document operations, security, and more.
+---
+
+# PDF4me REST API Skill
+
+PDF4me is a comprehensive enterprise-grade cloud document processing platform that delivers advanced capabilities — conversion, merging, splitting, OCR, data extraction, editing, barcode generation, Excel automation, image processing, form handling, security, and more — all through a single, consistent REST API. Built with enhanced performance, GDPR compliance, and professional-grade output backed by guaranteed uptime and global availability.
+
+All operations follow one consistent pattern: POST a JSON payload with base64-encoded file content to the action endpoint, and receive a response with base64-encoded output.
+
+**Base URL:** `https://api.pdf4me.com`  
+**Endpoint pattern:** `POST https://api.pdf4me.com/api/v2/<ActionName>`  
+**Get an API key:** `https://dev.pdf4me.com/dashboard/#/api-keys/`
+
+---
+
+## Authentication & Conventions
+
+Every request uses `Authorization: Basic <your_api_key>` with `Content-Type: application/json`. All file content is base64-encoded in both directions. The three universal payload keys are `docContent`, `docName`, and `isAsync`. Responses use display-name keys (`"File Content"`, `"File Name"`).
+
+For full details — auth examples, encoding snippets, error codes, async polling, and rate limit retry — see [`references/auth-and-conventions.md`](references/auth-and-conventions.md).
+
+---
+
+## API Categories & Reference Files
+
+| Goal                                                                   | Reference               |
+| ---------------------------------------------------------------------- | ----------------------- |
+| Convert Word, Excel, PPT, images, HTML, Markdown, URL, or Visio to PDF | `references/convert.md` |
+| Convert PDF to Word, Excel, or PowerPoint                              | `references/convert.md` |
+| Convert JSON to Excel                                                  | `references/convert.md` |
+| Create PDF/A, flatten, or linearize a PDF                              | `references/convert.md` |
+| Convert a Word form to a fillable PDF                                  | `references/convert.md` |
