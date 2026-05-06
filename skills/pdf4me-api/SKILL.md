@@ -70,3 +70,5 @@ For full details — auth examples, encoding snippets, error codes, async pollin
 | Parse a PDF with a template to extract structured field data           | `references/extract.md`     |
 | Find text in a PDF and replace it with new text                        | `references/find-search.md` |
 | Convert a scanned or image-based PDF to a searchable/editable PDF      | `references/find-search.md` |
+| Add interactive TextBox or CheckBox form fields to a PDF               | `references/forms.md`       |
+| Fill existing form fields in a PDF with data                           | `references/forms.md`       |
