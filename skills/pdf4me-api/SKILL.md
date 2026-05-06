@@ -90,3 +90,9 @@ For full details — auth examples, encoding snippets, error codes, async pollin
 | Auto-rotate an image using its embedded EXIF orientation data          | `references/image.md`       |
 | Rotate an image by a specific angle                                    | `references/image.md`       |
 | Strip or remove EXIF metadata tags from an image for privacy           | `references/image.md`       |
+| Merge / combine multiple PDFs into a single file                       | `references/merge-split.md` |
+| Overlay / layer one PDF on top of another PDF                          | `references/merge-split.md` |
+| Split a PDF by page number, recurring interval, sequence, or range     | `references/merge-split.md` |
+| Split a PDF at pages that contain a barcode value                      | `references/merge-split.md` |
+| Split a PDF at pages that contain a Swiss QR bill code                 | `references/merge-split.md` |
+| Split a PDF at pages that contain a specific text string               | `references/merge-split.md` |
