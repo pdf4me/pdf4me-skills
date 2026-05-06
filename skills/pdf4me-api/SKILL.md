@@ -72,3 +72,8 @@ For full details — auth examples, encoding snippets, error codes, async pollin
 | Convert a scanned or image-based PDF to a searchable/editable PDF      | `references/find-search.md` |
 | Add interactive TextBox or CheckBox form fields to a PDF               | `references/forms.md`       |
 | Fill existing form fields in a PDF with data                           | `references/forms.md`       |
+| Enable change tracking in a Word document                              | `references/generate.md`    |
+| Generate a single document from a template with JSON or XML data       | `references/generate.md`    |
+| Generate multiple documents in bulk from a template with a data file   | `references/generate.md`    |
+| Extract tracked changes / revision history from a Word document        | `references/generate.md`    |
+| Replace a text string in a Word document with an image                 | `references/generate.md`    |
