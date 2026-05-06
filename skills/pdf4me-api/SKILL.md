@@ -26,9 +26,9 @@ Most PDF4me document endpoints follow a common pattern: POST a JSON payload to a
 
 ## Authentication & Conventions
 
-Every request uses `Authorization: Basic <your_api_key>` with `Content-Type: application/json`. Many endpoints use the familiar `docContent`, `docName`, and `isAsync` payload shape, but that is not universal across the full platform. Some endpoints use Office-style request bodies, title-case or PascalCase keys, or raw binary responses instead of the standard `"File Content"` / `"File Name"` envelope.
+Every request uses `Authorization: Basic <your_api_key>` with `Content-Type: application/json`. Many endpoints use the familiar `docContent` and `docName` payload shape, but that is not universal across the full platform. Some endpoints use Office-style request bodies, title-case or PascalCase keys, or raw binary responses instead of the standard `"File Content"` / `"File Name"` envelope.
 
-For full details — auth examples, encoding snippets, error codes, async polling, and rate limit retry — see [`references/auth-and-conventions.md`](references/auth-and-conventions.md).
+For full details — auth examples, encoding snippets, error codes, and rate limit retry — see [`references/auth-and-conventions.md`](references/auth-and-conventions.md).
 
 ---
 

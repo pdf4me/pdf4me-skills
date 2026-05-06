@@ -1,6 +1,6 @@
 # Find & Search — Parameter Reference
 
-Parameter reference for every PDF4me **find & search** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, error codes, and async polling, see [`auth-and-conventions.md`](auth-and-conventions.md).
+Parameter reference for every PDF4me **find & search** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, error codes, see [`auth-and-conventions.md`](auth-and-conventions.md).
 
 All endpoints use `POST https://api.pdf4me.com/api/v2/<Action>`.
 
@@ -31,7 +31,7 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/find-search/
 
 **Docs:** https://docs.pdf4me.com/pdf4me-api/find-search/find-and-replace-text.md
 
-> **Response note:** Synchronous responses return the modified PDF as **raw binary data** (not a JSON-wrapped Base64 string). Save the response body directly as a `.pdf` file. Async responses return `202 Accepted` with a `Location` polling header; the final polled response is also binary PDF.
+> **Response note:** Responses return the modified PDF as **raw binary data** (not a JSON-wrapped Base64 string). Save the response body directly as a `.pdf` file.
 
 | JSON Key       | Type          | Required | Allowed values / notes                                                                                                                    |
 | -------------- | ------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -40,7 +40,6 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/find-search/
 | `oldText`      | string        | Yes      | Exact text to search for. Case-sensitive.                                                                                                 |
 | `newText`      | string        | Yes      | Replacement text to insert wherever `oldText` is found.                                                                                   |
 | `pageSequence` | string        | Yes      | Pages to process: `"1"` = page 1 only, `"1,3,5"` = specific pages, `"2-5"` = range, `"1,3,7-10"` = mixed, `"1-"` = all pages from page 1. |
-| `async`        | boolean       | No       | `true` for async processing.                                                                                                              |
 
 **Example payload:**
 
@@ -69,7 +68,6 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/find-search/
 | `qualityType`    | string        | Yes      | OCR quality tier: `"Draft"` = 1 API call per file (fast, normal PDFs); `"High"` = 2 API calls per page (best accuracy, for scanned documents). |
 | `ocrWhenNeeded`  | string        | Yes      | `"true"` to skip OCR when the PDF already contains searchable text; `"false"` to always run OCR regardless.                                    |
 | `outputFormat`   | string        | Yes      | Must be `"true"` for standard PDF output.                                                                                                      |
-| `isAsync`        | boolean       | No       | `true` for async processing. Returns `202 Accepted` with a `Location` polling header.                                                          |
 | `language`       | string        | No       | Language of the source document, e.g. `"English"`, `"Spanish"`, `"French"`, `"German"`. Only specify if recognition output is poor without it. |
 | `mergeAllSheets` | boolean       | No       | Merge all sheets if applicable.                                                                                                                |
 

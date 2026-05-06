@@ -1,6 +1,6 @@
 # Excel — Parameter Reference
 
-Parameter reference for every PDF4me **Excel** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, error codes, and async polling, see [`auth-and-conventions.md`](auth-and-conventions.md).
+Parameter reference for every PDF4me **Excel** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, error codes, see [`auth-and-conventions.md`](auth-and-conventions.md).
 
 All Excel endpoints use `POST https://api.pdf4me.com/office/ApiV2Excel/<Action>`.
 

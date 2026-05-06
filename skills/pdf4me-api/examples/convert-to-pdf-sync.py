@@ -16,7 +16,6 @@ def convert_to_pdf(input_path: str, output_path: str) -> None:
     payload = {
         "docContent": doc_content,
         "docName": os.path.basename(input_path),
-        "isAsync": False,
     }
 
     response = requests.post(API_URL, json=payload, headers=HEADERS)

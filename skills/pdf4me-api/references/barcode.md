@@ -1,6 +1,6 @@
 # Barcode — Parameter Reference
 
-Parameter reference for every PDF4me **barcode** endpoint. This file documents only the per-endpoint payload shape — *what* keys to send and *how* to fill them. For authentication, base64 encoding, the response envelope, error codes, and async polling, see [`auth-and-conventions.md`](auth-and-conventions.md).
+Parameter reference for every PDF4me **barcode** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, the response envelope, error codes, see [`auth-and-conventions.md`](auth-and-conventions.md).
 
 All endpoints use `POST https://api.pdf4me.com/api/v2/<Action>`.
 
@@ -21,13 +21,13 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/barcode/
 
 ## Quick index — pick the right endpoint
 
-| User intent | Action |
-| --- | --- |
-| Add a barcode or QR code to pages of an existing PDF | `addbarcode` |
-| Generate a standalone barcode image (PNG) without a source document | `CreateBarcode` |
-| Extract SwissQR payment data from a PDF | `ReadSwissQRBill` |
-| Add a Swiss QR payment slip to an existing PDF | `CreateSwissQRBill` |
-| Detect and read all barcodes embedded in a PDF | `ReadBarcodes` |
+| User intent                                                         | Action              |
+| ------------------------------------------------------------------- | ------------------- |
+| Add a barcode or QR code to pages of an existing PDF                | `addbarcode`        |
+| Generate a standalone barcode image (PNG) without a source document | `CreateBarcode`     |
+| Extract SwissQR payment data from a PDF                             | `ReadSwissQRBill`   |
+| Add a Swiss QR payment slip to an existing PDF                      | `CreateSwissQRBill` |
+| Detect and read all barcodes embedded in a PDF                      | `ReadBarcodes`      |
 
 ---
 
@@ -39,29 +39,28 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/barcode/
 
 **Supported inputs:** any PDF.
 
-| JSON Key | Type | Required | Allowed values / notes |
-| --- | --- | --- | --- |
-| `docContent` | base64 string | Yes | Base64 of the source PDF. |
-| `docName` | string | Yes | Output filename with `.pdf` extension. |
-| `text` | string | Yes | Data string to encode in the barcode. |
-| `barcodeType` | string | Yes | `qrCode`, `code128`, `dataMatrix`, `aztec`, `hanxin`, `pdf417`, `code39`, `ean13`, `ean8`, `upcA`, `upcE`. |
-| `pages` | string | Yes | Page range — `"all"`, `"1"`, `"1,3,5"`, `"2-5"`, `"1,3,7-10"`, `"2-"`. |
-| `alignX` | string | Yes | `Left`, `Center`, `Right`. |
-| `alignY` | string | Yes | `Top`, `Middle`, `Bottom`. |
-| `hideText` | boolean | Yes | `true` to hide the human-readable text label; `false` to show it. |
-| `heightInMM` | string | No | Barcode height in millimetres. Takes precedence over `heightInPt` when both are set. |
-| `widthInMM` | string | No | Barcode width in millimetres. |
-| `marginXInMM` | string | No | Horizontal margin from the alignment edge, in millimetres. |
-| `marginYInMM` | string | No | Vertical margin from the alignment edge, in millimetres. |
-| `heightInPt` | string | No | Barcode height in points (1 pt = 1/72 in). Use when working in point units instead of MM. |
-| `widthInPt` | string | No | Barcode width in points. |
-| `marginXInPt` | string | No | Horizontal margin in points. |
-| `marginYInPt` | string | No | Vertical margin in points. |
-| `opacity` | integer | No | Transparency: 0 (fully transparent) – 100 (fully opaque). |
-| `displayText` | string | No | `above` or `below` — position of the text label relative to the barcode when `hideText` is `false`. |
-| `showOnlyInPrint` | boolean | No | `true` to embed as a print-only annotation (invisible on screen). |
-| `isTextAbove` | boolean | No | `true` places the label above the bars; `false` below. Superseded by `displayText` when both are provided. |
-| `async` | boolean | No | `true` for async processing (202 + polling URL); omit or `false` for sync. |
+| JSON Key          | Type          | Required | Allowed values / notes                                                                                     |
+| ----------------- | ------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
+| `docContent`      | base64 string | Yes      | Base64 of the source PDF.                                                                                  |
+| `docName`         | string        | Yes      | Output filename with `.pdf` extension.                                                                     |
+| `text`            | string        | Yes      | Data string to encode in the barcode.                                                                      |
+| `barcodeType`     | string        | Yes      | `qrCode`, `code128`, `dataMatrix`, `aztec`, `hanxin`, `pdf417`, `code39`, `ean13`, `ean8`, `upcA`, `upcE`. |
+| `pages`           | string        | Yes      | Page range — `"all"`, `"1"`, `"1,3,5"`, `"2-5"`, `"1,3,7-10"`, `"2-"`.                                     |
+| `alignX`          | string        | Yes      | `Left`, `Center`, `Right`.                                                                                 |
+| `alignY`          | string        | Yes      | `Top`, `Middle`, `Bottom`.                                                                                 |
+| `hideText`        | boolean       | Yes      | `true` to hide the human-readable text label; `false` to show it.                                          |
+| `heightInMM`      | string        | No       | Barcode height in millimetres. Takes precedence over `heightInPt` when both are set.                       |
+| `widthInMM`       | string        | No       | Barcode width in millimetres.                                                                              |
+| `marginXInMM`     | string        | No       | Horizontal margin from the alignment edge, in millimetres.                                                 |
+| `marginYInMM`     | string        | No       | Vertical margin from the alignment edge, in millimetres.                                                   |
+| `heightInPt`      | string        | No       | Barcode height in points (1 pt = 1/72 in). Use when working in point units instead of MM.                  |
+| `widthInPt`       | string        | No       | Barcode width in points.                                                                                   |
+| `marginXInPt`     | string        | No       | Horizontal margin in points.                                                                               |
+| `marginYInPt`     | string        | No       | Vertical margin in points.                                                                                 |
+| `opacity`         | integer       | No       | Transparency: 0 (fully transparent) – 100 (fully opaque).                                                  |
+| `displayText`     | string        | No       | `above` or `below` — position of the text label relative to the barcode when `hideText` is `false`.        |
+| `showOnlyInPrint` | boolean       | No       | `true` to embed as a print-only annotation (invisible on screen).                                          |
+| `isTextAbove`     | boolean       | No       | `true` places the label above the bars; `false` below. Superseded by `displayText` when both are provided. |
 
 **Example payload:**
 
@@ -95,12 +94,11 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/barcode/
 
 > **Response differs from other endpoints:** sync calls return a raw binary PNG (`Content-Type: image/png`), not a JSON envelope. Save the response body directly as a `.png` file.
 
-| JSON Key | Type | Required | Allowed values / notes |
-| --- | --- | --- | --- |
-| `text` | string | Yes | Data string to encode. |
-| `barcodeType` | string | Yes | Same set as `addbarcode`: `qrCode`, `code128`, `dataMatrix`, `aztec`, `hanXin`, `pdf417`, etc. |
-| `hideText` | boolean | Yes | `true` to suppress the human-readable text label. |
-| `async` | boolean | Yes | `true` for async (202 + polling URL); `false` for sync (200 + PNG binary). |
+| JSON Key      | Type    | Required | Allowed values / notes                                                                         |
+| ------------- | ------- | -------- | ---------------------------------------------------------------------------------------------- |
+| `text`        | string  | Yes      | Data string to encode.                                                                         |
+| `barcodeType` | string  | Yes      | Same set as `addbarcode`: `qrCode`, `code128`, `dataMatrix`, `aztec`, `hanXin`, `pdf417`, etc. |
+| `hideText`    | boolean | Yes      | `true` to suppress the human-readable text label.                                              |
 
 **Example payload:**
 
@@ -108,12 +106,11 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/barcode/
 {
   "text": "https://example.com",
   "barcodeType": "qrCode",
-  "hideText": false,
-  "async": false
+  "hideText": false
 }
 ```
 
-**Notes:** This endpoint has no `docContent` or `docName` — there is no input document. For async calls, poll the URL in the `Location` response header with GET requests until you receive a 200; that response body is the PNG binary.
+**Notes:** This endpoint has no `docContent` or `docName` — there is no input document.
 
 ---
 
@@ -125,19 +122,17 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/barcode/
 
 **Supported inputs:** any PDF containing a Swiss QR bill payment slip.
 
-| JSON Key | Type | Required | Allowed values / notes |
-| --- | --- | --- | --- |
-| `docContent` | base64 string | Yes | Base64 of the source PDF. |
-| `docName` | string | Yes | Source PDF filename, e.g. `invoice.pdf`. |
-| `async` | boolean | Yes | `true` for async (202 + polling); `false` for sync (200 + JSON). |
+| JSON Key     | Type          | Required | Allowed values / notes                   |
+| ------------ | ------------- | -------- | ---------------------------------------- |
+| `docContent` | base64 string | Yes      | Base64 of the source PDF.                |
+| `docName`    | string        | Yes      | Source PDF filename, e.g. `invoice.pdf`. |
 
 **Example payload:**
 
 ```json
 {
   "docContent": "JVBERi0xLjQK...",
-  "docName": "invoice.pdf",
-  "async": false
+  "docName": "invoice.pdf"
 }
 ```
 
@@ -161,7 +156,7 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/barcode/
 }
 ```
 
-**Notes:** This endpoint returns data extracted *from* a PDF rather than producing one, so the response envelope is `swissQrCodeData` — not the usual `docContent`/`docName`. Always check `success: true` before using the nested payment fields.
+**Notes:** This endpoint returns data extracted _from_ a PDF rather than producing one, so the response envelope is `swissQrCodeData` — not the usual `docContent`/`docName`. Always check `success: true` before using the nested payment fields.
 
 ---
 
@@ -173,29 +168,28 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/barcode/
 
 **Supported inputs:** any PDF.
 
-| JSON Key | Type | Required | Allowed values / notes |
-| --- | --- | --- | --- |
-| `docContent` | base64 string | Yes | Base64 of the source PDF. |
-| `docName` | string | Yes | Output filename with `.pdf` extension. |
-| `iban` | string | Yes | Swiss IBAN of the creditor (CH-format), e.g. `CH0200700110003765824`. |
-| `crName` | string | Yes | Creditor name or company. |
-| `crAddressType` | string | Yes | `S` (Structured) or `K` (Combined / unstructured). |
-| `crStreetOrAddressLine1` | string | Yes | Street name (Structured) or full address line 1 (Combined). |
-| `crStreetOrAddressLine2` | string | Yes | Street number (Structured) or address line 2 (Combined). |
-| `crPostalCode` | string | Yes | Creditor postal code. |
-| `crCity` | string | Yes | Creditor city. |
-| `amount` | string | Yes | Payment amount as a numeric string, no leading zeros — e.g. `"1000"`. |
-| `currency` | string | Yes | `CHF`, `EUR`, or `USD`. |
-| `udName` | string | Yes | Debtor name or company. |
-| `udAddressType` | string | Yes | `S` or `K`. |
-| `udStreetOrAddressLine1` | string | Yes | Debtor street name or address line 1. |
-| `udStreetOrAddressLine2` | string | Yes | Debtor street number or address line 2. |
-| `udPostalCode` | string | Yes | Debtor postal code. |
-| `udCity` | string | Yes | Debtor city. |
-| `referenceType` | string | Yes | `QRR` (QR reference, 27-digit), `NON` (no reference), or `SCOR` (ISO 11649 creditor reference). |
-| `languageType` | string | Yes | `English`, `German`, `French`, or `Italian`. |
-| `seperatorLine` | string | Yes | `LineWithScissor`, `DashedLineWithScissor`, or `SolidLine`. (Key is `seperatorLine` — the docs use this spelling.) |
-| `async` | boolean | Yes | `true` for async (202 + polling); `false` for sync (200 + JSON). |
+| JSON Key                 | Type          | Required | Allowed values / notes                                                                                             |
+| ------------------------ | ------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
+| `docContent`             | base64 string | Yes      | Base64 of the source PDF.                                                                                          |
+| `docName`                | string        | Yes      | Output filename with `.pdf` extension.                                                                             |
+| `iban`                   | string        | Yes      | Swiss IBAN of the creditor (CH-format), e.g. `CH0200700110003765824`.                                              |
+| `crName`                 | string        | Yes      | Creditor name or company.                                                                                          |
+| `crAddressType`          | string        | Yes      | `S` (Structured) or `K` (Combined / unstructured).                                                                 |
+| `crStreetOrAddressLine1` | string        | Yes      | Street name (Structured) or full address line 1 (Combined).                                                        |
+| `crStreetOrAddressLine2` | string        | Yes      | Street number (Structured) or address line 2 (Combined).                                                           |
+| `crPostalCode`           | string        | Yes      | Creditor postal code.                                                                                              |
+| `crCity`                 | string        | Yes      | Creditor city.                                                                                                     |
+| `amount`                 | string        | Yes      | Payment amount as a numeric string, no leading zeros — e.g. `"1000"`.                                              |
+| `currency`               | string        | Yes      | `CHF`, `EUR`, or `USD`.                                                                                            |
+| `udName`                 | string        | Yes      | Debtor name or company.                                                                                            |
+| `udAddressType`          | string        | Yes      | `S` or `K`.                                                                                                        |
+| `udStreetOrAddressLine1` | string        | Yes      | Debtor street name or address line 1.                                                                              |
+| `udStreetOrAddressLine2` | string        | Yes      | Debtor street number or address line 2.                                                                            |
+| `udPostalCode`           | string        | Yes      | Debtor postal code.                                                                                                |
+| `udCity`                 | string        | Yes      | Debtor city.                                                                                                       |
+| `referenceType`          | string        | Yes      | `QRR` (QR reference, 27-digit), `NON` (no reference), or `SCOR` (ISO 11649 creditor reference).                    |
+| `languageType`           | string        | Yes      | `English`, `German`, `French`, or `Italian`.                                                                       |
+| `seperatorLine`          | string        | Yes      | `LineWithScissor`, `DashedLineWithScissor`, or `SolidLine`. (Key is `seperatorLine` — the docs use this spelling.) |
 
 **Example payload:**
 
@@ -220,8 +214,7 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/barcode/
   "udCity": "Zurich",
   "referenceType": "NON",
   "languageType": "English",
-  "seperatorLine": "LineWithScissor",
-  "async": false
+  "seperatorLine": "LineWithScissor"
 }
 ```
 
@@ -237,13 +230,12 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/barcode/
 
 **Supported inputs:** any PDF.
 
-| JSON Key | Type | Required | Allowed values / notes |
-| --- | --- | --- | --- |
-| `docContent` | base64 string | Yes | Base64 of the source PDF. |
-| `docName` | string | Yes | Source PDF filename, e.g. `document.pdf`. |
-| `barcodeType` | array of strings | Yes | `["all"]` to detect every type, or a subset: `["qrCode"]`, `["code128", "qrCode"]`. |
-| `pages` | string | Yes | Page range — `"all"`, `"1"`, `"1,3,5"`, `"2-5"`, `"1,3,7-10"`, `"2-"`. |
-| `IsAsync` | boolean | Yes | `true` for async (202 + polling); `false` for sync (200 + JSON). Note: this endpoint uses `IsAsync` (PascalCase) — not `async` or `isAsync`. |
+| JSON Key      | Type             | Required | Allowed values / notes                                                              |
+| ------------- | ---------------- | -------- | ----------------------------------------------------------------------------------- |
+| `docContent`  | base64 string    | Yes      | Base64 of the source PDF.                                                           |
+| `docName`     | string           | Yes      | Source PDF filename, e.g. `document.pdf`.                                           |
+| `barcodeType` | array of strings | Yes      | `["all"]` to detect every type, or a subset: `["qrCode"]`, `["code128", "qrCode"]`. |
+| `pages`       | string           | Yes      | Page range — `"all"`, `"1"`, `"1,3,5"`, `"2-5"`, `"1,3,7-10"`, `"2-"`.              |
 
 **Example payload:**
 
@@ -252,8 +244,7 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/barcode/
   "docContent": "JVBERi0xLjQK...",
   "docName": "document.pdf",
   "barcodeType": ["all"],
-  "pages": "all",
-  "IsAsync": false
+  "pages": "all"
 }
 ```
 
@@ -275,11 +266,11 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/barcode/
 }
 ```
 
-**Notes:** `barcodeType` is an **array**, not a string — always send `["all"]`, not `"all"`. The `IsAsync` key is PascalCase on this endpoint; the other four barcode endpoints use the lowercase `async` key. Coordinates (`x`, `y`, `width`, `height`) are in points measured from the top-left corner of the page.
+**Notes:** `barcodeType` is an **array**, not a string — always send `["all"]`, not `"all"`. Coordinates (`x`, `y`, `width`, `height`) are in points measured from the top-left corner of the page.
 
 ---
 
 ## See also
 
-- [`auth-and-conventions.md`](auth-and-conventions.md) — auth, base64 encoding, response envelope, error codes, async polling.
+- [`auth-and-conventions.md`](auth-and-conventions.md) — auth, base64 encoding, response envelope, error codes.
 - Docs index: https://docs.pdf4me.com/pdf4me-api/barcode/

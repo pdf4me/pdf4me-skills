@@ -1,10 +1,8 @@
 # Extract — Parameter Reference
 
-Parameter reference for every PDF4me **extract** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, error codes, and async polling, see [`auth-and-conventions.md`](auth-and-conventions.md).
+Parameter reference for every PDF4me **extract** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, error codes, see [`auth-and-conventions.md`](auth-and-conventions.md).
 
 All endpoints use `POST https://api.pdf4me.com/api/v2/<Action>`.
-
-**Async note:** Every endpoint in this category supports an optional `async` boolean. When `true`, the API returns `202 Accepted` with a `Location` header URL; poll that URL with GET requests until you receive `200 OK` with the result. See `auth-and-conventions.md` for the full polling pattern.
 
 Docs index: https://docs.pdf4me.com/pdf4me-api/extract/
 
@@ -49,7 +47,6 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/extract/
 | ------------ | ------------- | -------- | --------------------------------------------------------------- |
 | `docContent` | base64 string | Yes      | Base64-encoded PDF content.                                     |
 | `docName`    | string        | Yes      | Source PDF filename with `.pdf` extension, e.g. `document.pdf`. |
-| `async`      | boolean       | No       | `true` for async processing.                                    |
 
 **Response shape:**
 
@@ -91,7 +88,6 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/extract/
 | ------------ | ------------- | -------- | ------------------------------------------------------------- |
 | `docContent` | base64 string | Yes      | Base64-encoded PDF content.                                   |
 | `docName`    | string        | Yes      | Source PDF filename with `.pdf` extension, e.g. `output.pdf`. |
-| `async`      | boolean       | No       | `true` for async processing.                                  |
 
 **Response shape:**
 
@@ -132,7 +128,6 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/extract/
 | ------------ | ------------- | -------- | ------------------------------------------------------------- |
 | `docContent` | base64 string | Yes      | Base64-encoded PDF content.                                   |
 | `docName`    | string        | Yes      | Source PDF filename with `.pdf` extension, e.g. `output.pdf`. |
-| `async`      | boolean       | No       | `true` for async processing.                                  |
 
 **Response shape:**
 
@@ -178,7 +173,6 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/extract/
 | `docName`       | string        | Yes      | Source PDF filename with `.pdf` extension, e.g. `sample.pdf`.        |
 | `extractText`   | boolean       | Yes      | `true` to extract all text content; `false` to skip text extraction. |
 | `extractImages` | boolean       | Yes      | `true` to extract embedded images; `false` to skip image extraction. |
-| `async`         | boolean       | No       | `true` for async processing.                                         |
 
 **Response shape:**
 
@@ -220,7 +214,6 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/extract/
 | ------------ | ------------- | -------- | ------------------------------------------------------------- |
 | `docContent` | base64 string | Yes      | Base64-encoded PDF content.                                   |
 | `docName`    | string        | Yes      | Source PDF filename with `.pdf` extension, e.g. `output.pdf`. |
-| `async`      | boolean       | No       | `true` for async processing.                                  |
 
 **Response shape:**
 
@@ -266,7 +259,6 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/extract/
 | `docName`      | string        | Yes      | Source PDF filename with `.pdf` extension, e.g. `output.pdf`.                                                                                               |
 | `expression`   | string        | Yes      | Regular expression pattern. Supports standard regex syntax including groups, quantifiers, and anchors — e.g. `"\\d+"`, `"[A-Za-z]+"`, `"https?://[^\\s]+"`. |
 | `pageSequence` | string        | Yes      | Pages to process: `"1-"` = all pages, `"1-3"` = range, `"1,2,3"` = specific pages.                                                                          |
-| `async`        | boolean       | No       | `true` for async processing.                                                                                                                                |
 
 **Response shape:**
 
@@ -306,7 +298,6 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/extract/
 | `RemoveComments`     | boolean       | Yes      | `true` = strip comments from output; `false` = include comments.                                     |
 | `RemoveHeaderFooter` | boolean       | Yes      | `true` = strip headers and footers from output; `false` = include them.                              |
 | `AcceptChanges`      | boolean       | Yes      | `true` = accept all tracked changes before extraction; `false` = reject changes.                     |
-| `async`              | boolean       | No       | `true` for async processing.                                                                         |
 
 **Response shape:**
 
@@ -351,7 +342,6 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/extract/
 | `ParseId`      | string (GUID) | Yes      | Unique GUID identifying this parsing operation. Generate client-side.                                                                                      |
 | `docContent`   | base64 string | No       | Base64-encoded PDF content. If omitted, the API fetches the document by `docName`.                                                                         |
 | `TemplateName` | string        | No       | Template name as an alternative to `TemplateId`, e.g. `"invoice_template"`.                                                                                |
-| `async`        | boolean       | No       | `true` for async processing.                                                                                                                               |
 
 **Response shape:**
 

@@ -1,6 +1,6 @@
 # Edit — Parameter Reference
 
-Parameter reference for every PDF4me **edit** endpoint. This file documents only the per-endpoint payload shape — *what* keys to send and *how* to fill them. For authentication, base64 encoding, the response envelope, error codes, and async polling, see [`auth-and-conventions.md`](auth-and-conventions.md).
+Parameter reference for every PDF4me **edit** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, the response envelope, error codes, see [`auth-and-conventions.md`](auth-and-conventions.md).
 
 All endpoints use `POST https://api.pdf4me.com/api/v2/<Action>`.
 
@@ -23,15 +23,15 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/edit/
 
 ## Quick index — pick the right endpoint
 
-| User intent | Action |
-| --- | --- |
-| Embed one or more files inside a PDF as attachments | `AddAttachmentToPdf` |
-| Add an HTML header, footer, or both to every page | `AddHtmlHeaderFooter` |
-| Add whitespace margins around page content | `AddMargin` |
-| Stamp page numbers onto a PDF | `AddPageNumber` |
-| Overlay an image (logo, watermark) on PDF pages | `ImageStamp` |
-| Add a signature image to a PDF | `SignPdf` |
-| Overlay a text watermark or stamp on PDF pages | `Stamp` |
+| User intent                                         | Action                |
+| --------------------------------------------------- | --------------------- |
+| Embed one or more files inside a PDF as attachments | `AddAttachmentToPdf`  |
+| Add an HTML header, footer, or both to every page   | `AddHtmlHeaderFooter` |
+| Add whitespace margins around page content          | `AddMargin`           |
+| Stamp page numbers onto a PDF                       | `AddPageNumber`       |
+| Overlay an image (logo, watermark) on PDF pages     | `ImageStamp`          |
+| Add a signature image to a PDF                      | `SignPdf`             |
+| Overlay a text watermark or stamp on PDF pages      | `Stamp`               |
 
 ---
 
@@ -41,12 +41,11 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/edit/
 
 **Docs:** https://docs.pdf4me.com/pdf4me-api/edit/add-attachment-to-pdf.md
 
-| JSON Key | Type | Required | Allowed values / notes |
-| --- | --- | --- | --- |
-| `docContent` | base64 string | Yes | Base64 of the source PDF. |
-| `docName` | string | Yes | Output PDF filename, e.g. `output.pdf`. |
-| `attachments` | array of objects | Yes | Each object must contain `docName` (string — attachment filename with extension, e.g. `file.txt`) and `docContent` (base64 string — content of the attachment). Multiple attachments can be provided in a single call. |
-| `async` | boolean | No | `true` for async processing; omit or `false` for sync. |
+| JSON Key      | Type             | Required | Allowed values / notes                                                                                                                                                                                                 |
+| ------------- | ---------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docContent`  | base64 string    | Yes      | Base64 of the source PDF.                                                                                                                                                                                              |
+| `docName`     | string           | Yes      | Output PDF filename, e.g. `output.pdf`.                                                                                                                                                                                |
+| `attachments` | array of objects | Yes      | Each object must contain `docName` (string — attachment filename with extension, e.g. `file.txt`) and `docContent` (base64 string — content of the attachment). Multiple attachments can be provided in a single call. |
 
 **Example payload (single attachment):**
 
@@ -63,7 +62,7 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/edit/
 }
 ```
 
-**Example payload (multiple attachments, async):**
+**Example payload (multiple attachments):**
 
 ```json
 {
@@ -78,8 +77,7 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/edit/
       "docName": "file2.pdf",
       "docContent": "JVBERi0xLjQKJ..."
     }
-  ],
-  "async": true
+  ]
 }
 ```
 
@@ -93,19 +91,18 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/edit/
 
 > **Important:** `htmlContent` must be a **plain HTML string**, not base64 encoded. Inline CSS within the HTML tags is fully supported.
 
-| JSON Key | Type | Required | Allowed values / notes |
-| --- | --- | --- | --- |
-| `docContent` | base64 string | Yes | Base64 of the source PDF. |
-| `docName` | string | Yes | Output PDF filename, e.g. `output.pdf`. |
-| `htmlContent` | string | Yes | Plain HTML string (not base64). May include inline CSS. E.g. `<div style="text-align:center;">Header</div>`. |
-| `location` | string | Yes | `Header`, `Footer`, or `Both`. |
-| `pages` | string | No | Page targeting: `""` for all pages, `"1"` for a single page, `"1,3,5"` for specific pages, `"2-5"` for a range, `"1,3,7-10"` for a mix, `"2-"` for from page 2 to the end. |
-| `skipFirstPage` | boolean | No | `true` to exclude the first page; `false` (default) to include it. |
-| `marginLeft` | number | No | Left margin in pixels, e.g. `20.0`. |
-| `marginRight` | number | No | Right margin in pixels, e.g. `20.0`. |
-| `marginTop` | number | No | Top margin in pixels, e.g. `50.0`. |
-| `marginBottom` | number | No | Bottom margin in pixels, e.g. `50.0`. |
-| `async` | boolean | No | `true` for async processing; omit or `false` for sync. |
+| JSON Key        | Type          | Required | Allowed values / notes                                                                                                                                                     |
+| --------------- | ------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docContent`    | base64 string | Yes      | Base64 of the source PDF.                                                                                                                                                  |
+| `docName`       | string        | Yes      | Output PDF filename, e.g. `output.pdf`.                                                                                                                                    |
+| `htmlContent`   | string        | Yes      | Plain HTML string (not base64). May include inline CSS. E.g. `<div style="text-align:center;">Header</div>`.                                                               |
+| `location`      | string        | Yes      | `Header`, `Footer`, or `Both`.                                                                                                                                             |
+| `pages`         | string        | No       | Page targeting: `""` for all pages, `"1"` for a single page, `"1,3,5"` for specific pages, `"2-5"` for a range, `"1,3,7-10"` for a mix, `"2-"` for from page 2 to the end. |
+| `skipFirstPage` | boolean       | No       | `true` to exclude the first page; `false` (default) to include it.                                                                                                         |
+| `marginLeft`    | number        | No       | Left margin in pixels, e.g. `20.0`.                                                                                                                                        |
+| `marginRight`   | number        | No       | Right margin in pixels, e.g. `20.0`.                                                                                                                                       |
+| `marginTop`     | number        | No       | Top margin in pixels, e.g. `50.0`.                                                                                                                                         |
+| `marginBottom`  | number        | No       | Bottom margin in pixels, e.g. `50.0`.                                                                                                                                      |
 
 **Example payload (minimal):**
 
@@ -131,8 +128,7 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/edit/
   "marginLeft": 20.0,
   "marginRight": 20.0,
   "marginTop": 50.0,
-  "marginBottom": 50.0,
-  "async": false
+  "marginBottom": 50.0
 }
 ```
 
@@ -144,15 +140,14 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/edit/
 
 **Docs:** https://docs.pdf4me.com/pdf4me-api/edit/add-margin-to-pdf.md
 
-| JSON Key | Type | Required | Allowed values / notes |
-| --- | --- | --- | --- |
-| `docContent` | base64 string | Yes | Base64 of the source PDF. |
-| `docName` | string | Yes | Output PDF filename, e.g. `output.pdf`. |
-| `marginLeft` | integer | No | Left margin in mm (0–100). Omit to add no left margin. |
-| `marginRight` | integer | No | Right margin in mm (0–100). Omit to add no right margin. |
-| `marginTop` | integer | No | Top margin in mm (0–100). Omit to add no top margin. |
-| `marginBottom` | integer | No | Bottom margin in mm (0–100). Omit to add no bottom margin. |
-| `async` | boolean | No | `true` for async processing; omit or `false` for sync. |
+| JSON Key       | Type          | Required | Allowed values / notes                                     |
+| -------------- | ------------- | -------- | ---------------------------------------------------------- |
+| `docContent`   | base64 string | Yes      | Base64 of the source PDF.                                  |
+| `docName`      | string        | Yes      | Output PDF filename, e.g. `output.pdf`.                    |
+| `marginLeft`   | integer       | No       | Left margin in mm (0–100). Omit to add no left margin.     |
+| `marginRight`  | integer       | No       | Right margin in mm (0–100). Omit to add no right margin.   |
+| `marginTop`    | integer       | No       | Top margin in mm (0–100). Omit to add no top margin.       |
+| `marginBottom` | integer       | No       | Bottom margin in mm (0–100). Omit to add no bottom margin. |
 
 **Example payload:**
 
@@ -179,20 +174,19 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/edit/
 
 **Format placeholders:** `#` = current page number; `{1}` = total page count. Examples: `"# of {1}"` → "1 of 10", `"Page #"` → "Page 1", `"#"` → "1".
 
-| JSON Key | Type | Required | Allowed values / notes |
-| --- | --- | --- | --- |
-| `docContent` | base64 string | Yes | Base64 of the source PDF. |
-| `docName` | string | Yes | Output PDF filename, e.g. `output.pdf`. |
-| `pageNumberFormat` | string | Yes | Format string using `#` and `{1}` placeholders, e.g. `"# of {1}"`. |
-| `alignX` | string | Yes | Horizontal alignment: `left`, `center`, or `right`. |
-| `alignY` | string | Yes | Vertical alignment: `top`, `middle`, or `bottom`. |
-| `marginXinMM` | integer | No | Horizontal margin from edge in mm (0–100), e.g. `2`. |
-| `marginYinMM` | integer | No | Vertical margin from edge in mm (0–100), e.g. `2`. |
-| `fontSize` | integer | No | Font size (8–72), e.g. `12`. |
-| `isBold` | boolean | No | `true` for bold page numbers. |
-| `isItalic` | boolean | No | `true` for italic page numbers. |
-| `skipFirstPage` | boolean | No | `true` to omit page number from page 1. |
-| `async` | boolean | No | `true` for async processing; omit or `false` for sync. |
+| JSON Key           | Type          | Required | Allowed values / notes                                             |
+| ------------------ | ------------- | -------- | ------------------------------------------------------------------ |
+| `docContent`       | base64 string | Yes      | Base64 of the source PDF.                                          |
+| `docName`          | string        | Yes      | Output PDF filename, e.g. `output.pdf`.                            |
+| `pageNumberFormat` | string        | Yes      | Format string using `#` and `{1}` placeholders, e.g. `"# of {1}"`. |
+| `alignX`           | string        | Yes      | Horizontal alignment: `left`, `center`, or `right`.                |
+| `alignY`           | string        | Yes      | Vertical alignment: `top`, `middle`, or `bottom`.                  |
+| `marginXinMM`      | integer       | No       | Horizontal margin from edge in mm (0–100), e.g. `2`.               |
+| `marginYinMM`      | integer       | No       | Vertical margin from edge in mm (0–100), e.g. `2`.                 |
+| `fontSize`         | integer       | No       | Font size (8–72), e.g. `12`.                                       |
+| `isBold`           | boolean       | No       | `true` for bold page numbers.                                      |
+| `isItalic`         | boolean       | No       | `true` for italic page numbers.                                    |
+| `skipFirstPage`    | boolean       | No       | `true` to omit page number from page 1.                            |
 
 **Example payload (minimal):**
 
@@ -234,27 +228,26 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/edit/
 
 **Supported image formats:** JPG, PNG, GIF, and other common formats.
 
-| JSON Key | Type | Required | Allowed values / notes |
-| --- | --- | --- | --- |
-| `docContent` | base64 string | Yes | Base64 of the source PDF. |
-| `docName` | string | Yes | Output PDF filename, e.g. `output.pdf`. |
-| `imageFile` | base64 string | Yes | Base64 of the stamp image. |
-| `imageName` | string | Yes | Stamp image filename with extension, e.g. `logo.png`. |
-| `alignX` | string | Yes | Horizontal alignment: `Left`, `Center`, or `Right`. |
-| `alignY` | string | Yes | Vertical alignment: `Top`, `Middle`, or `Bottom`. |
-| `pages` | string | No | Page targeting: `""` for all pages, `"1"` for a single page, `"1,3,5"` for specific pages, `"2-5"` for a range, `"2-"` for from page 2 to the end. |
-| `heightInMM` | string | No | Stamp height in mm (10–200). |
-| `widthInMM` | string | No | Stamp width in mm (10–200). |
-| `heightInPx` | string | No | Stamp height in pixels (20–600). |
-| `widthInPx` | string | No | Stamp width in pixels (20–600). |
-| `marginXInMM` | string | No | Horizontal margin in mm (0–100). |
-| `marginYInMM` | string | No | Vertical margin in mm (0–100). |
-| `marginXInPx` | string | No | Horizontal margin in pixels (0–300). |
-| `marginYInPx` | string | No | Vertical margin in pixels (0–300). |
-| `opacity` | integer | No | Transparency 0–100: `0` = invisible, `100` = fully opaque. |
-| `isBackground` | boolean | No | `true` to render stamp behind page content; `false` (default) for foreground. |
-| `showOnlyInPrint` | boolean | No | `true` to make stamp visible only when printing; `false` to show on screen too. |
-| `async` | boolean | No | `true` for async processing; omit or `false` for sync. |
+| JSON Key          | Type          | Required | Allowed values / notes                                                                                                                             |
+| ----------------- | ------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docContent`      | base64 string | Yes      | Base64 of the source PDF.                                                                                                                          |
+| `docName`         | string        | Yes      | Output PDF filename, e.g. `output.pdf`.                                                                                                            |
+| `imageFile`       | base64 string | Yes      | Base64 of the stamp image.                                                                                                                         |
+| `imageName`       | string        | Yes      | Stamp image filename with extension, e.g. `logo.png`.                                                                                              |
+| `alignX`          | string        | Yes      | Horizontal alignment: `Left`, `Center`, or `Right`.                                                                                                |
+| `alignY`          | string        | Yes      | Vertical alignment: `Top`, `Middle`, or `Bottom`.                                                                                                  |
+| `pages`           | string        | No       | Page targeting: `""` for all pages, `"1"` for a single page, `"1,3,5"` for specific pages, `"2-5"` for a range, `"2-"` for from page 2 to the end. |
+| `heightInMM`      | string        | No       | Stamp height in mm (10–200).                                                                                                                       |
+| `widthInMM`       | string        | No       | Stamp width in mm (10–200).                                                                                                                        |
+| `heightInPx`      | string        | No       | Stamp height in pixels (20–600).                                                                                                                   |
+| `widthInPx`       | string        | No       | Stamp width in pixels (20–600).                                                                                                                    |
+| `marginXInMM`     | string        | No       | Horizontal margin in mm (0–100).                                                                                                                   |
+| `marginYInMM`     | string        | No       | Vertical margin in mm (0–100).                                                                                                                     |
+| `marginXInPx`     | string        | No       | Horizontal margin in pixels (0–300).                                                                                                               |
+| `marginYInPx`     | string        | No       | Vertical margin in pixels (0–300).                                                                                                                 |
+| `opacity`         | integer       | No       | Transparency 0–100: `0` = invisible, `100` = fully opaque.                                                                                         |
+| `isBackground`    | boolean       | No       | `true` to render stamp behind page content; `false` (default) for foreground.                                                                      |
+| `showOnlyInPrint` | boolean       | No       | `true` to make stamp visible only when printing; `false` to show on screen too.                                                                    |
 
 **Example payload (minimal):**
 
@@ -300,27 +293,26 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/edit/
 
 **Supported image formats:** JPG, PNG, and other common formats.
 
-| JSON Key | Type | Required | Allowed values / notes |
-| --- | --- | --- | --- |
-| `docContent` | base64 string | Yes | Base64 of the source PDF. |
-| `docName` | string | Yes | Output PDF filename, e.g. `output.pdf`. |
-| `imageFile` | base64 string | Yes | Base64 of the signature image. |
-| `imageName` | string | Yes | Signature image filename with extension, e.g. `signature.png`. |
-| `alignX` | string | Yes | Horizontal alignment: `Left`, `Center`, or `Right`. |
-| `alignY` | string | Yes | Vertical alignment: `Top`, `Middle`, or `Bottom`. |
-| `pages` | string | No | Page targeting: `"1"` for page 1, `"1,3,5"` for specific pages, `"2-5"` for a range, `"2-"` for from page 2 to the end. Omit to apply to all pages. |
-| `widthInMM` | string | No | Signature width in mm (10–200). |
-| `heightInMM` | string | No | Signature height in mm (10–200). |
-| `widthInPx` | string | No | Signature width in pixels (20–600). |
-| `heightInPx` | string | No | Signature height in pixels (20–600). |
-| `marginXInMM` | string | No | Horizontal margin in mm (0–100). |
-| `marginYInMM` | string | No | Vertical margin in mm (0–100). |
-| `marginXInPx` | string | No | Horizontal margin in pixels (0–300). |
-| `marginYInPx` | string | No | Vertical margin in pixels (0–300). |
-| `opacity` | string | No | Transparency 0–100 (sent as a **string**, e.g. `"100"`): `"0"` = invisible, `"100"` = fully opaque. |
-| `isBackground` | boolean | No | `true` to render signature behind page content; `false` (default) for foreground. |
-| `showOnlyInPrint` | boolean | No | `true` to make signature visible only when printing; `false` to show on screen too. |
-| `async` | boolean | No | `true` for async processing; omit or `false` for sync. |
+| JSON Key          | Type          | Required | Allowed values / notes                                                                                                                              |
+| ----------------- | ------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docContent`      | base64 string | Yes      | Base64 of the source PDF.                                                                                                                           |
+| `docName`         | string        | Yes      | Output PDF filename, e.g. `output.pdf`.                                                                                                             |
+| `imageFile`       | base64 string | Yes      | Base64 of the signature image.                                                                                                                      |
+| `imageName`       | string        | Yes      | Signature image filename with extension, e.g. `signature.png`.                                                                                      |
+| `alignX`          | string        | Yes      | Horizontal alignment: `Left`, `Center`, or `Right`.                                                                                                 |
+| `alignY`          | string        | Yes      | Vertical alignment: `Top`, `Middle`, or `Bottom`.                                                                                                   |
+| `pages`           | string        | No       | Page targeting: `"1"` for page 1, `"1,3,5"` for specific pages, `"2-5"` for a range, `"2-"` for from page 2 to the end. Omit to apply to all pages. |
+| `widthInMM`       | string        | No       | Signature width in mm (10–200).                                                                                                                     |
+| `heightInMM`      | string        | No       | Signature height in mm (10–200).                                                                                                                    |
+| `widthInPx`       | string        | No       | Signature width in pixels (20–600).                                                                                                                 |
+| `heightInPx`      | string        | No       | Signature height in pixels (20–600).                                                                                                                |
+| `marginXInMM`     | string        | No       | Horizontal margin in mm (0–100).                                                                                                                    |
+| `marginYInMM`     | string        | No       | Vertical margin in mm (0–100).                                                                                                                      |
+| `marginXInPx`     | string        | No       | Horizontal margin in pixels (0–300).                                                                                                                |
+| `marginYInPx`     | string        | No       | Vertical margin in pixels (0–300).                                                                                                                  |
+| `opacity`         | string        | No       | Transparency 0–100 (sent as a **string**, e.g. `"100"`): `"0"` = invisible, `"100"` = fully opaque.                                                 |
+| `isBackground`    | boolean       | No       | `true` to render signature behind page content; `false` (default) for foreground.                                                                   |
+| `showOnlyInPrint` | boolean       | No       | `true` to make signature visible only when printing; `false` to show on screen too.                                                                 |
 
 **Example payload (minimal — sign last page, bottom-right):**
 
@@ -369,31 +361,30 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/edit/
 
 **Rotation values:** `0` (horizontal), `45` (diagonal), `90` (vertical), `-45` (reverse diagonal).
 
-| JSON Key | Type | Required | Allowed values / notes |
-| --- | --- | --- | --- |
-| `docContent` | base64 string | Yes | Base64 of the source PDF. |
-| `docName` | string | Yes | Output PDF filename, e.g. `output.pdf`. |
-| `pages` | string | Yes | Page targeting: `"all"` for all pages, `"1"` for page 1, `"1,3,5"` for specific pages, `"2-5"` for a range, `"2-"` for from page 2 to the end. |
-| `text` | string | Yes | Text to stamp, e.g. `"CONFIDENTIAL"`. |
-| `alignX` | string | Yes | Horizontal alignment: `left`, `center`, or `right`. |
-| `alignY` | string | Yes | Vertical alignment: `top`, `middle`, or `bottom`. |
-| `marginXInMM` | string | No | Horizontal margin from left edge in mm. |
-| `marginYInMM` | string | No | Vertical margin from top edge in mm. |
-| `marginXInPx` | string | No | Horizontal margin in pixels. |
-| `marginYInPx` | string | No | Vertical margin in pixels. |
-| `opacity` | string | No | Transparency 0–100 (as a string): `"0"` = invisible, `"100"` = fully opaque. `"30"` works well for a subtle watermark. |
-| `fontName` | string | No | Font: `Arial`, `Times New Roman`, `Helvetica`, or `Courier New`. |
-| `fontSize` | integer | No | Font size (8–72). |
-| `fontColor` | string | No | Hex color string, e.g. `"#FF0000"` for red. |
-| `isBold` | boolean | No | `true` for bold text. |
-| `isItalics` | boolean | No | `true` for italic text. |
-| `underline` | boolean | No | `true` to underline the text. |
-| `rotate` | integer | No | Rotation angle: `0`, `45`, `90`, or `-45`. |
-| `isBackground` | boolean | No | `true` to render stamp behind page content; `false` for foreground. |
-| `showOnlyInPrint` | boolean | No | `true` to show only when printing; `false` to show on screen too. |
-| `transverse` | boolean | No | `true` for transverse (perpendicular) positioning mode. |
-| `fitTextOverPage` | boolean | No | `true` to auto-scale the text to fill the page; `false` to use `fontSize`. |
-| `async` | boolean | No | `true` for async processing; omit or `false` for sync. |
+| JSON Key          | Type          | Required | Allowed values / notes                                                                                                                         |
+| ----------------- | ------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docContent`      | base64 string | Yes      | Base64 of the source PDF.                                                                                                                      |
+| `docName`         | string        | Yes      | Output PDF filename, e.g. `output.pdf`.                                                                                                        |
+| `pages`           | string        | Yes      | Page targeting: `"all"` for all pages, `"1"` for page 1, `"1,3,5"` for specific pages, `"2-5"` for a range, `"2-"` for from page 2 to the end. |
+| `text`            | string        | Yes      | Text to stamp, e.g. `"CONFIDENTIAL"`.                                                                                                          |
+| `alignX`          | string        | Yes      | Horizontal alignment: `left`, `center`, or `right`.                                                                                            |
+| `alignY`          | string        | Yes      | Vertical alignment: `top`, `middle`, or `bottom`.                                                                                              |
+| `marginXInMM`     | string        | No       | Horizontal margin from left edge in mm.                                                                                                        |
+| `marginYInMM`     | string        | No       | Vertical margin from top edge in mm.                                                                                                           |
+| `marginXInPx`     | string        | No       | Horizontal margin in pixels.                                                                                                                   |
+| `marginYInPx`     | string        | No       | Vertical margin in pixels.                                                                                                                     |
+| `opacity`         | string        | No       | Transparency 0–100 (as a string): `"0"` = invisible, `"100"` = fully opaque. `"30"` works well for a subtle watermark.                         |
+| `fontName`        | string        | No       | Font: `Arial`, `Times New Roman`, `Helvetica`, or `Courier New`.                                                                               |
+| `fontSize`        | integer       | No       | Font size (8–72).                                                                                                                              |
+| `fontColor`       | string        | No       | Hex color string, e.g. `"#FF0000"` for red.                                                                                                    |
+| `isBold`          | boolean       | No       | `true` for bold text.                                                                                                                          |
+| `isItalics`       | boolean       | No       | `true` for italic text.                                                                                                                        |
+| `underline`       | boolean       | No       | `true` to underline the text.                                                                                                                  |
+| `rotate`          | integer       | No       | Rotation angle: `0`, `45`, `90`, or `-45`.                                                                                                     |
+| `isBackground`    | boolean       | No       | `true` to render stamp behind page content; `false` for foreground.                                                                            |
+| `showOnlyInPrint` | boolean       | No       | `true` to show only when printing; `false` to show on screen too.                                                                              |
+| `transverse`      | boolean       | No       | `true` for transverse (perpendicular) positioning mode.                                                                                        |
+| `fitTextOverPage` | boolean       | No       | `true` to auto-scale the text to fill the page; `false` to use `fontSize`.                                                                     |
 
 **Example payload (minimal — diagonal "CONFIDENTIAL" watermark):**
 
@@ -437,5 +428,5 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/edit/
 
 ## See also
 
-- [`auth-and-conventions.md`](auth-and-conventions.md) — auth, base64 encoding, response envelope, error codes, async polling.
+- [`auth-and-conventions.md`](auth-and-conventions.md) — auth, base64 encoding, response envelope, error codes.
 - Docs index: https://docs.pdf4me.com/pdf4me-api/edit/

@@ -1,6 +1,6 @@
 # Auth & Conventions
 
-Foundational reference for all pdf4me API operations: authentication, file encoding, parameter conventions, response formats, error handling, and async processing.
+Foundational reference for all pdf4me API operations: authentication, file encoding, parameter conventions, response formats, and error handling.
 
 ---
 
@@ -110,13 +110,12 @@ fs.writeFileSync(result["File Name"], fileBytes);
 
 ## Parameter Key Convention (Critical)
 
-The pdf4me docs display human-readable names in parameter tables but the **actual JSON payload keys are camelCase**. Three parameters are universal — present in every request:
+The pdf4me docs display human-readable names in parameter tables but the **actual JSON payload keys are camelCase**. Two parameters are universal — present in every request:
 
 | Docs display name | Actual JSON key |
 | ----------------- | --------------- |
 | File Content      | `docContent`    |
 | File Name         | `docName`       |
-| Is Async          | `isAsync`       |
 
 Every operation also accepts its own set of additional parameters. Always check the **Payload** section of the specific endpoint in the pdf4me docs for the full list and their camelCase keys.
 
@@ -179,20 +178,6 @@ for attempt in range(3):
     response.raise_for_status()
     break
 ```
-
----
-
-## Synchronous vs. Asynchronous Processing
-
-Most endpoints process synchronously and return the result immediately. Some heavy operations (e.g., OCR on large files) support async mode:
-
-- Set `"isAsync": true` in the payload
-- The API returns a job ID
-- Poll the job status endpoint until complete
-
-See examples:
-- Sync example: [`examples/convert-to-pdf-sync.py`](../examples/convert-to-pdf-sync.py)
-- Async example: [`examples/convert-to-pdf-async.py`](../examples/convert-to-pdf-async.py)
 
 ---
 

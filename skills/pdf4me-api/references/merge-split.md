@@ -1,6 +1,6 @@
 # Merge & Split — Parameter Reference
 
-Parameter reference for every PDF4me **merge-split** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, the common response envelope, error codes, and async polling, see [`auth-and-conventions.md`](auth-and-conventions.md).
+Parameter reference for every PDF4me **merge-split** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, the common response envelope, error codes, see [`auth-and-conventions.md`](auth-and-conventions.md).
 
 All merge and split requests use `POST https://api.pdf4me.com/api/v2/<Action>`, though a few split endpoints use non-standard key casing or `_old` in the action path.
 
@@ -223,5 +223,5 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/merge-split/
 
 ## See also
 
-- [`auth-and-conventions.md`](auth-and-conventions.md) — auth, base64 encoding, common response envelope, error codes, and async polling.
+- [`auth-and-conventions.md`](auth-and-conventions.md) — auth, base64 encoding, common response envelope, error codes.
 - Docs index: https://docs.pdf4me.com/pdf4me-api/merge-split/

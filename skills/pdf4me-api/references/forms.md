@@ -1,10 +1,10 @@
 # Forms — Parameter Reference
 
-Parameter reference for every PDF4me **forms** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, error codes, and async polling, see [`auth-and-conventions.md`](auth-and-conventions.md).
+Parameter reference for every PDF4me **forms** endpoint. This file documents only the per-endpoint payload shape — _what_ keys to send and _how_ to fill them. For authentication, base64 encoding, error codes, see [`auth-and-conventions.md`](auth-and-conventions.md).
 
 All endpoints use `POST https://api.pdf4me.com/api/v2/<Action>`.
 
-> **Response note:** Both endpoints in this category return the resulting PDF as **raw binary data** (not a JSON-wrapped Base64 string). Save the response body directly as a `.pdf` file. Async responses return `202 Accepted` with a `Location` polling header; the final polled response is also binary PDF.
+> **Response note:** Both endpoints in this category return the resulting PDF as **raw binary data** (not a JSON-wrapped Base64 string). Save the response body directly as a `.pdf` file.
 
 Docs index: https://docs.pdf4me.com/pdf4me-api/forms/
 
@@ -44,7 +44,6 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/forms/
 | `Size`          | integer       | Yes      | Size (dimension) of the form field in points.                                                                                     |
 | `initialValue`  | string        | Yes      | Default/initial value pre-filled into the field, e.g. `"input text"`. Use `""` for an empty field.                                |
 | `pages`         | string        | Yes      | Pages to add the field to: `"1"` = page 1, `"1,3,5"` = specific pages, `"2-5"` = range, `"1,3,7-10"` = mixed, `"1-"` = all pages. |
-| `async`         | boolean       | No       | `true` for async processing.                                                                                                      |
 
 **Example payload:**
 
@@ -80,7 +79,6 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/forms/
 | `inputDataType`      | string           | Yes      | Must be `"json"`.                                                                                                                                                                                |
 | `metaData`           | string           | No       | Additional metadata string. Pass `""` if unused.                                                                                                                                                 |
 | `metaDataJson`       | string           | No       | Additional JSON metadata string. Pass `""` if unused.                                                                                                                                            |
-| `async`              | boolean          | No       | `true` for async processing.                                                                                                                                                                     |
 
 **Example payload:**
 
