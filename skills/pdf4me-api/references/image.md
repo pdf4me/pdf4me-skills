@@ -10,7 +10,7 @@ Full Image docs index: https://docs.pdf4me.com/pdf4me-api/image/
 
 ## Table of Contents
 
-1. [AddImageWatermarkToImage](#addimagewatertmarktoimage)
+1. [AddImageWatermarkToImage](#addimagewatermarktoimage)
 2. [AddTextWatermarkToImage](#addtextwatermarktoimage)
 3. [CompressImage](#compressimage)
 4. [ConvertImageFormat](#convertimageformat)
@@ -28,21 +28,21 @@ Full Image docs index: https://docs.pdf4me.com/pdf4me-api/image/
 
 ## Quick Index
 
-| User intent                                              | Action                                                 |
-| -------------------------------------------------------- | ------------------------------------------------------ |
-| Add an image logo/watermark on top of an image           | [AddImageWatermarkToImage](#addimagewatertmarktoimage) |
-| Add a text watermark or label to an image                | [AddTextWatermarkToImage](#addtextwatermarktoimage)    |
-| Compress / reduce the file size of an image              | [CompressImage](#compressimage)                        |
-| Convert an image from one format to another              | [ConvertImageFormat](#convertimageformat)              |
-| Convert a PDF page to an image / generate thumbnail      | [CreateImages](#createimages)                          |
-| Crop an image (remove borders or extract a region)       | [CropImage](#cropimage)                                |
-| Flip an image horizontally or vertically / mirror it     | [FlipImage](#flipimage)                                |
-| Read properties / metadata from an image                 | [GetImageMetadata](#getimagemetadata)                  |
-| Extract / OCR text from an image                         | [ImageExtractText](#imageextracttext)                  |
-| Resize an image to specific dimensions or by percentage  | [ResizeImage](#resizeimage)                            |
-| Auto-rotate an image using its embedded EXIF orientation | [RotateImageByExifData](#rotateimagebyexifdata)        |
-| Rotate an image by a specific angle                      | [RotateImage](#rotateimage)                            |
-| Strip / remove EXIF metadata tags from an image          | [RemoveEXIFTagsFromImage](#removeexiftagsfromimage)    |
+| User intent                                              | Action                                                |
+| -------------------------------------------------------- | ----------------------------------------------------- |
+| Add an image logo/watermark on top of an image           | [AddImageWatermarkToImage](#addimagewatermarktoimage) |
+| Add a text watermark or label to an image                | [AddTextWatermarkToImage](#addtextwatermarktoimage)   |
+| Compress / reduce the file size of an image              | [CompressImage](#compressimage)                       |
+| Convert an image from one format to another              | [ConvertImageFormat](#convertimageformat)             |
+| Convert a PDF page to an image / generate thumbnail      | [CreateImages](#createimages)                         |
+| Crop an image (remove borders or extract a region)       | [CropImage](#cropimage)                               |
+| Flip an image horizontally or vertically / mirror it     | [FlipImage](#flipimage)                               |
+| Read properties / metadata from an image                 | [GetImageMetadata](#getimagemetadata)                 |
+| Extract / OCR text from an image                         | [ImageExtractText](#imageextracttext)                 |
+| Resize an image to specific dimensions or by percentage  | [ResizeImage](#resizeimage)                           |
+| Auto-rotate an image using its embedded EXIF orientation | [RotateImageByExifData](#rotateimagebyexifdata)       |
+| Rotate an image by a specific angle                      | [RotateImage](#rotateimage)                           |
+| Strip / remove EXIF metadata tags from an image          | [RemoveEXIFTagsFromImage](#removeexiftagsfromimage)   |
 
 ---
 

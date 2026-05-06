@@ -13,9 +13,9 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/excel/
 ## Table of Contents
 
 - [Quick index — pick the right endpoint](#quick-index--pick-the-right-endpoint)
-- [ExcelAddImageHeaderFooter](#exceladdimagheaderfooter)
-- [ExcelAddTextHeaderFooter](#exceladditextheaderfooter)
-- [ExcelAddWatermark](#exceladddwatermark)
+- [ExcelAddImageHeaderFooter](#exceladdimageheaderfooter)
+- [ExcelAddTextHeaderFooter](#exceladdtextheaderfooter)
+- [ExcelAddWatermark](#exceladdwatermark)
 - [ExcelAddRows](#exceladdrows)
 - [ExcelDeleteRows](#exceldeleterows)
 - [ExcelUpdateRows](#excelupdaterows)
@@ -24,7 +24,7 @@ Docs index: https://docs.pdf4me.com/pdf4me-api/excel/
 - [ExcelExtractWorksheet](#excelextractworksheet)
 - [ExcelMergeFiles](#excelmergefiles)
 - [ExcelMergeRows](#excelmergerows)
-- [ExcelParseCsv](#excelparsecsvs)
+- [ExcelParseCsv](#excelparsecsv)
 - [ExcelRemoveHeaderFooter](#excelremoveheaderfooter)
 - [ExcelDeleteWatermark](#exceldeletewatermark)
 - [ExcelFindAndReplaceTextInExcel](#excelfindandreplacetextinexcel)
