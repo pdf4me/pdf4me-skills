@@ -77,3 +77,16 @@ For full details — auth examples, encoding snippets, error codes, async pollin
 | Generate multiple documents in bulk from a template with a data file   | `references/generate.md`    |
 | Extract tracked changes / revision history from a Word document        | `references/generate.md`    |
 | Replace a text string in a Word document with an image                 | `references/generate.md`    |
+| Add an image logo or overlay watermark on top of an image              | `references/image.md`       |
+| Add a text watermark or label to an image                              | `references/image.md`       |
+| Compress or reduce the file size of an image                           | `references/image.md`       |
+| Convert an image from one format to another (JPG, PNG, BMP, TIFF…)     | `references/image.md`       |
+| Convert a PDF page to an image or generate a thumbnail                 | `references/image.md`       |
+| Crop an image by removing borders or extracting a rectangular region   | `references/image.md`       |
+| Flip an image horizontally or vertically / mirror it                   | `references/image.md`       |
+| Read or extract technical properties / metadata from an image          | `references/image.md`       |
+| Extract or OCR text from an image                                      | `references/image.md`       |
+| Resize an image to specific pixel dimensions or by percentage          | `references/image.md`       |
+| Auto-rotate an image using its embedded EXIF orientation data          | `references/image.md`       |
+| Rotate an image by a specific angle                                    | `references/image.md`       |
+| Strip or remove EXIF metadata tags from an image for privacy           | `references/image.md`       |
