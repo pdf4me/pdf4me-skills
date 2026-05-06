@@ -96,3 +96,6 @@ For full details — auth examples, encoding snippets, error codes, async pollin
 | Split a PDF at pages that contain a barcode value                      | `references/merge-split.md` |
 | Split a PDF at pages that contain a Swiss QR bill code                 | `references/merge-split.md` |
 | Split a PDF at pages that contain a specific text string               | `references/merge-split.md` |
+| Compress / reduce the file size of a PDF                               | `references/optimize.md`    |
+| Optimize a PDF for web delivery or online viewing                      | `references/optimize.md`    |
+| Optimize a PDF for printing                                            | `references/optimize.md`    |
