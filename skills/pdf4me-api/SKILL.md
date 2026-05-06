@@ -40,3 +40,7 @@ For full details — auth examples, encoding snippets, error codes, async pollin
 | Convert JSON to Excel                                                  | `references/convert.md` |
 | Create PDF/A, flatten, or linearize a PDF                              | `references/convert.md` |
 | Convert a Word form to a fillable PDF                                  | `references/convert.md` |
+| Add a barcode or QR code to a PDF                                      | `references/barcode.md` |
+| Generate a standalone barcode image                                    | `references/barcode.md` |
+| Read / detect barcodes in a PDF                                        | `references/barcode.md` |
+| Create or read a Swiss QR payment bill                                 | `references/barcode.md` |
