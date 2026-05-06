@@ -107,3 +107,7 @@ For full details — auth examples, encoding snippets, error codes, async pollin
 | Get raw document information / properties from a PDF                   | `references/pdf.md`         |
 | Get structured metadata from a PDF (title, author, page count, etc.)   | `references/pdf.md`         |
 | Repair a corrupted or damaged PDF                                      | `references/pdf.md`         |
+| Password-protect or encrypt a PDF document                             | `references/security.md`    |
+| Set permissions (print, copy, annotate, fill forms…) on a PDF          | `references/security.md`    |
+| Remove password protection from a PDF                                  | `references/security.md`    |
+| Unlock a password-protected PDF document                               | `references/security.md`    |
