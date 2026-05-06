@@ -104,3 +104,6 @@ For full details — auth examples, encoding snippets, error codes, async pollin
 | Extract specific pages from a PDF into a new document                  | `references/organize.md`    |
 | Rotate specific pages within a PDF                                     | `references/organize.md`    |
 | Rotate all pages in an entire PDF document                             | `references/organize.md`    |
+| Get raw document information / properties from a PDF                   | `references/pdf.md`         |
+| Get structured metadata from a PDF (title, author, page count, etc.)   | `references/pdf.md`         |
+| Repair a corrupted or damaged PDF                                      | `references/pdf.md`         |
