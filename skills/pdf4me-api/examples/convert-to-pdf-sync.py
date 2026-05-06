@@ -15,15 +15,18 @@ def convert_to_pdf(input_path: str, output_path: str) -> None:
 
     payload = {
         "docContent": doc_content,
-        "docName": "output",
+        "docName": os.path.basename(input_path),
         "isAsync": False,
     }
 
     response = requests.post(API_URL, json=payload, headers=HEADERS)
     response.raise_for_status()
 
+    result = response.json()
+    file_bytes = base64.b64decode(result["File Content"])
+
     with open(output_path, "wb") as f:
-        f.write(response.content)
+        f.write(file_bytes)
     print(f"Saved: {output_path}")
 
 

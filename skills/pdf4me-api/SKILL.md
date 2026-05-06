@@ -15,17 +15,18 @@ description: >
 
 PDF4me is a comprehensive enterprise-grade cloud document processing platform that delivers advanced capabilities — conversion, merging, splitting, OCR, data extraction, editing, barcode generation, Excel automation, image processing, form handling, security, and more — all through a single, consistent REST API. Built with enhanced performance, GDPR compliance, and professional-grade output backed by guaranteed uptime and global availability.
 
-All operations follow one consistent pattern: POST a JSON payload with base64-encoded file content to the action endpoint, and receive a response with base64-encoded output.
+Most PDF4me document endpoints follow a common pattern: POST a JSON payload to an action endpoint, usually with base64-encoded file content, and receive either a JSON result with base64-encoded output or structured extraction data. Excel and most Word operations use separate Office base paths, and a few endpoints return raw binary responses or use non-standard key casing.
 
 **Base URL:** `https://api.pdf4me.com`  
-**Endpoint pattern:** `POST https://api.pdf4me.com/api/v2/<ActionName>`  
+**Common endpoint pattern:** `POST https://api.pdf4me.com/api/v2/<ActionName>`  
+**Other endpoint families:** Excel uses `/office/ApiV2Excel/<ActionName>` and most Word operations use `/office/ApiV2Word/<ActionName>`  
 **Get an API key:** `https://dev.pdf4me.com/dashboard/#/api-keys/`
 
 ---
 
 ## Authentication & Conventions
 
-Every request uses `Authorization: Basic <your_api_key>` with `Content-Type: application/json`. All file content is base64-encoded in both directions. The three universal payload keys are `docContent`, `docName`, and `isAsync`. Responses use display-name keys (`"File Content"`, `"File Name"`).
+Every request uses `Authorization: Basic <your_api_key>` with `Content-Type: application/json`. Many endpoints use the familiar `docContent`, `docName`, and `isAsync` payload shape, but that is not universal across the full platform. Some endpoints use Office-style request bodies, title-case or PascalCase keys, or raw binary responses instead of the standard `"File Content"` / `"File Name"` envelope.
 
 For full details — auth examples, encoding snippets, error codes, async polling, and rate limit retry — see [`references/auth-and-conventions.md`](references/auth-and-conventions.md).
 
