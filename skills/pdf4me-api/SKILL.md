@@ -125,3 +125,5 @@ For full details — auth examples, encoding snippets, error codes, async pollin
 | Split a Word document into multiple parts                               | `references/word.md`        |
 | Update headers and footers in a Word document                           | `references/word.md`        |
 | Disable / turn off change tracking in a Word document                   | `references/word.md`        |
+| Trigger a Power Automate / webhook flow when a PDF4me document is ready | `references/pdf4me.md`      |
+| Update or replace hyperlink URLs or display text in a PDF               | `references/pdf4me.md`      |
