@@ -33,38 +33,40 @@ For full details — auth examples, encoding snippets, error codes, async pollin
 
 ## API Categories & Reference Files
 
-| Goal                                                                   | Reference               |
-| ---------------------------------------------------------------------- | ----------------------- |
-| Convert Word, Excel, PPT, images, HTML, Markdown, URL, or Visio to PDF | `references/convert.md` |
-| Convert PDF to Word, Excel, or PowerPoint                              | `references/convert.md` |
-| Convert JSON to Excel                                                  | `references/convert.md` |
-| Create PDF/A, flatten, or linearize a PDF                              | `references/convert.md` |
-| Convert a Word form to a fillable PDF                                  | `references/convert.md` |
-| Add a barcode or QR code to a PDF                                      | `references/barcode.md` |
-| Generate a standalone barcode image                                    | `references/barcode.md` |
-| Read / detect barcodes in a PDF                                        | `references/barcode.md` |
-| Create or read a Swiss QR payment bill                                 | `references/barcode.md` |
-| Embed file attachments inside a PDF                                    | `references/edit.md`    |
-| Add an HTML header or footer to PDF pages                              | `references/edit.md`    |
-| Add whitespace margins to a PDF                                        | `references/edit.md`    |
-| Stamp page numbers onto a PDF                                          | `references/edit.md`    |
-| Overlay an image watermark or logo on PDF pages                        | `references/edit.md`    |
-| Add a signature image to a PDF                                         | `references/edit.md`    |
-| Overlay a text watermark or stamp on PDF pages                         | `references/edit.md`    |
-| Add an image or text header/footer to an Excel document                | `references/excel.md`   |
-| Add a text watermark to an Excel document                              | `references/excel.md`   |
-| Add, delete, update, extract, or merge rows in Excel                   | `references/excel.md`   |
-| Delete or extract worksheets from an Excel workbook                    | `references/excel.md`   |
-| Merge multiple Excel workbooks into one                                | `references/excel.md`   |
-| Convert a CSV file to Excel                                            | `references/excel.md`   |
-| Remove headers, footers, or watermarks from Excel                      | `references/excel.md`   |
-| Find and replace text in an Excel document                             | `references/excel.md`   |
-| Password-protect or unlock an Excel document                           | `references/excel.md`   |
-| Classify/identify the type and category of a document                  | `references/extract.md` |
-| Extract file attachments embedded in a PDF                             | `references/extract.md` |
-| Extract form field names, values, and types from a fillable PDF        | `references/extract.md` |
-| Extract text content and/or images from a PDF                          | `references/extract.md` |
-| Extract table structures and cell data from a PDF                      | `references/extract.md` |
-| Extract text from a PDF matching a regex pattern                       | `references/extract.md` |
-| Extract text from a Word document with page range and filter options   | `references/extract.md` |
-| Parse a PDF with a template to extract structured field data           | `references/extract.md` |
+| Goal                                                                   | Reference                   |
+| ---------------------------------------------------------------------- | --------------------------- |
+| Convert Word, Excel, PPT, images, HTML, Markdown, URL, or Visio to PDF | `references/convert.md`     |
+| Convert PDF to Word, Excel, or PowerPoint                              | `references/convert.md`     |
+| Convert JSON to Excel                                                  | `references/convert.md`     |
+| Create PDF/A, flatten, or linearize a PDF                              | `references/convert.md`     |
+| Convert a Word form to a fillable PDF                                  | `references/convert.md`     |
+| Add a barcode or QR code to a PDF                                      | `references/barcode.md`     |
+| Generate a standalone barcode image                                    | `references/barcode.md`     |
+| Read / detect barcodes in a PDF                                        | `references/barcode.md`     |
+| Create or read a Swiss QR payment bill                                 | `references/barcode.md`     |
+| Embed file attachments inside a PDF                                    | `references/edit.md`        |
+| Add an HTML header or footer to PDF pages                              | `references/edit.md`        |
+| Add whitespace margins to a PDF                                        | `references/edit.md`        |
+| Stamp page numbers onto a PDF                                          | `references/edit.md`        |
+| Overlay an image watermark or logo on PDF pages                        | `references/edit.md`        |
+| Add a signature image to a PDF                                         | `references/edit.md`        |
+| Overlay a text watermark or stamp on PDF pages                         | `references/edit.md`        |
+| Add an image or text header/footer to an Excel document                | `references/excel.md`       |
+| Add a text watermark to an Excel document                              | `references/excel.md`       |
+| Add, delete, update, extract, or merge rows in Excel                   | `references/excel.md`       |
+| Delete or extract worksheets from an Excel workbook                    | `references/excel.md`       |
+| Merge multiple Excel workbooks into one                                | `references/excel.md`       |
+| Convert a CSV file to Excel                                            | `references/excel.md`       |
+| Remove headers, footers, or watermarks from Excel                      | `references/excel.md`       |
+| Find and replace text in an Excel document                             | `references/excel.md`       |
+| Password-protect or unlock an Excel document                           | `references/excel.md`       |
+| Classify/identify the type and category of a document                  | `references/extract.md`     |
+| Extract file attachments embedded in a PDF                             | `references/extract.md`     |
+| Extract form field names, values, and types from a fillable PDF        | `references/extract.md`     |
+| Extract text content and/or images from a PDF                          | `references/extract.md`     |
+| Extract table structures and cell data from a PDF                      | `references/extract.md`     |
+| Extract text from a PDF matching a regex pattern                       | `references/extract.md`     |
+| Extract text from a Word document with page range and filter options   | `references/extract.md`     |
+| Parse a PDF with a template to extract structured field data           | `references/extract.md`     |
+| Find text in a PDF and replace it with new text                        | `references/find-search.md` |
+| Convert a scanned or image-based PDF to a searchable/editable PDF      | `references/find-search.md` |
