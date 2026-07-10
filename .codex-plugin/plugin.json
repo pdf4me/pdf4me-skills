@@ -1,0 +1,31 @@
+{
+  "name": "pdf4me-api",
+  "version": "1.0.0",
+  "description": "Use PDF4me to convert, edit, merge, split, OCR, extract, secure, and automate PDF, Word, Excel, and image documents.",
+  "author": {
+    "name": "PDF4me Team",
+    "email": "support@pdf4me.com",
+    "url": "https://pdf4me.com"
+  },
+  "homepage": "https://docs.pdf4me.com/integration/pdf4me-mcp/getting-started/",
+  "repository": "https://github.com/pdf4me/pdf4me-skills",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "PDF4me",
+    "shortDescription": "Process PDF, Word, Excel, and image documents.",
+    "longDescription": "Use PDF4me to convert, edit, merge, split, OCR, extract, secure, and automate documents through reusable skills and MCP tools.",
+    "developerName": "PDF4me Team",
+    "category": "Productivity",
+    "websiteURL": "https://pdf4me.com",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Convert this document to PDF using PDF4me.",
+      "Merge these PDF files into one document using PDF4me.",
+      "Extract the text from this PDF using PDF4me."
+    ]
+  }
+}
