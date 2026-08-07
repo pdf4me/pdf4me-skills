@@ -4,13 +4,25 @@ Agent skills for developers using AI agents with PDF4me. This repo currently inc
 
 ## Installation
 
+### Codex
+
+Install the `pdf4me-api` skill and select Codex when prompted:
+
+```bash
+npx skills add https://github.com/pdf4me/pdf4me-skills.git --skill pdf4me-api
+```
+
+Start a new Codex session after installation so the skill is discovered. You can
+invoke it explicitly with `$pdf4me-api`, or describe a PDF4me task and let Codex
+select it automatically.
+
 ### Claude Code (plugin)
 
 This repo is also a Claude Code plugin marketplace. From inside Claude Code:
 
 ```
 /plugin marketplace add pdf4me/pdf4me-skills
-/plugin install pdf4me-api@pdf4me-skills
+/plugin install pdf4me@pdf4me-marketplace
 ```
 
 If the install summary asks you to, run `/reload-plugins` to activate the skill.
@@ -21,7 +33,7 @@ To try it without installing:
 claude --plugin-dir /path/to/pdf4me-skills
 ```
 
-### Other agents
+### Other supported agents
 
 ```bash
 npx skills add https://github.com/pdf4me/pdf4me-skills.git --skill pdf4me-api
@@ -31,7 +43,7 @@ npx skills add https://github.com/pdf4me/pdf4me-skills.git --skill pdf4me-api
 
 Once installed, the skill is automatically available to the agents you chose during installation. Do note: sometimes agents also require you to activate the skill after installation.
 
-In Claude Code the skill is namespaced by the plugin, so you can invoke it explicitly with `/pdf4me-api:pdf4me-api`, or just describe a PDF4me task and let Claude trigger it.
+In Codex, invoke the skill explicitly with `$pdf4me-api`. In Claude Code the skill is namespaced by the plugin, so you can invoke it explicitly with `/pdf4me:pdf4me-api`. In either agent, you can also describe a PDF4me task and let the agent trigger the skill automatically.
 
 ## Prerequisites
 
