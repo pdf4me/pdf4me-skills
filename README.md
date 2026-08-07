@@ -22,7 +22,7 @@ This repo is also a Claude Code plugin marketplace. From inside Claude Code:
 
 ```
 /plugin marketplace add pdf4me/pdf4me-skills
-/plugin install pdf4me@pdf4me-marketplace
+/plugin install pdf4me@pdf4me-plugin
 ```
 
 If the install summary asks you to, run `/reload-plugins` to activate the skill.

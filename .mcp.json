@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "pdf4me": {
+    "pdf4me-mcp": {
       "command": "uvx",
       "args": [
         "pdf4me-mcp"
