@@ -1,14 +1,10 @@
 ---
 name: pdf4me-api
 description: >
-  Use this skill whenever the user wants to perform any PDF, Word, Excel, or image processing task or ask about using pdf4me —
-  such as converting documents, merging or splitting files, compressing PDFs, adding watermarks,
-  extracting text or tables, running OCR, generating or reading barcodes and QR codes, handling forms,
-  automating Excel operations, securing documents, or any other document manipulation task.
-  Also use it when the user explicitly mentions PDF4me, wants to integrate PDF4me into an application,
-  or call PDF4me API endpoints. This skill covers all PDF4me operation categories — conversion,
-  editing, merging, splitting, OCR, extraction, image processing, barcode and QR code generation,
-  Excel automation, form handling, Word document operations, security, and more.
+  Use PDF4me to process PDF, Word, Excel, and image files or integrate the PDF4me REST API.
+  Trigger for PDF4me requests involving conversion, editing, merging, splitting, compression, OCR,
+  extraction, barcodes or QR codes, forms, security, image processing, and Office automation.
+  Do not trigger for generic document questions that do not require PDF4me.
 ---
 
 # PDF4me REST API Skill
@@ -29,6 +25,17 @@ Most PDF4me document endpoints follow a common pattern: POST a JSON payload to a
 Every request uses `Authorization: Basic <your_api_key>` with `Content-Type: application/json`. Many endpoints use the familiar `docContent` and `docName` payload shape, but that is not universal across the full platform. Some endpoints use Office-style request bodies, title-case or PascalCase keys, or raw binary responses instead of the standard `"File Content"` / `"File Name"` envelope.
 
 For full details — auth examples, encoding snippets, error codes, and rate limit retry — see [`references/auth-and-conventions.md`](references/auth-and-conventions.md).
+
+---
+
+## Workflow
+
+1. Identify the requested document operation and input/output formats.
+2. Read `references/auth-and-conventions.md`, then read only the category reference that matches the task.
+3. Confirm required inputs that are missing. Never ask the user to paste an API key into chat; use the `PDF4ME_API_KEY` environment variable or the configured PDF4me tool connection.
+4. Build the request using the exact endpoint, field names, and response type in the selected reference. Preserve the source files unless the user explicitly asks to replace them.
+5. Execute the request through the configured PDF4me tool or an HTTP client. For a direct Python example, adapt `scripts/convert-to-pdf.py`.
+6. Verify that the expected output was returned, save it with a clear filename, and report the output path or structured result. If the API fails, report the status and safe diagnostic details without exposing credentials or document contents.
 
 ---
 

@@ -1,5 +1,6 @@
 {
   "name": "pdf4me-skills",
+  "description": "Official PDF4me marketplace. Provides agent skills and MCP tools for converting, editing, merging, splitting, OCRing, and securing PDF, Word, Excel, and image documents through the PDF4me API.",
   "owner": {
     "name": "PDF4me"
   },

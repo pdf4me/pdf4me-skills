@@ -1,5 +1,5 @@
 {
-  "name": "pdf4me-skills",
+  "name": "pdf4me-api",
   "version": "1.0.0",
   "description": "Skills for building applications with the pdf4me REST API. Covers document conversion, merging/splitting, OCR, text extraction, editing, and security operations.",
   "author": {
