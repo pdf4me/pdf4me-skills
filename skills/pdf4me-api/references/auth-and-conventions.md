@@ -185,7 +185,7 @@ for attempt in range(3):
 
 ### Python — complete example (ConvertToPdf)
 
-See [`examples/convert-to-pdf.py`](../examples/convert-to-pdf.py).
+See [`scripts/convert-to-pdf.py`](../scripts/convert-to-pdf.py).
 
 Official samples for all operations across all supported languages:  
 `https://github.com/pdf4me/pdf4me-api-samples`

@@ -1,9 +1,35 @@
 {
-  "name": "pdf4me-skills",
+  "name": "pdf4me-api",
+  "displayName": "PDF4me",
   "version": "1.0.0",
   "description": "Skills for building applications with the pdf4me REST API. Covers document conversion, merging/splitting, OCR, text extraction, editing, and security operations.",
   "author": {
-    "name": "PDF4me"
+    "name": "PDF4me Team",
+    "email": "support@pdf4me.com",
+    "url": "https://pdf4me.com"
   },
-  "license": "MIT"
+  "homepage": "https://github.com/pdf4me/pdf4me-skills",
+  "repository": "https://github.com/pdf4me/pdf4me-skills",
+  "license": "MIT",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "PDF4me API key",
+      "description": "Your PDF4me API key from https://dev.pdf4me.com/dashboard/#/api-keys/",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "keywords": [
+    "pdf",
+    "pdf4me",
+    "document-processing",
+    "conversion",
+    "ocr",
+    "merge-split",
+    "word",
+    "excel",
+    "barcode",
+    "rest-api"
+  ]
 }
