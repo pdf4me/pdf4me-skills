@@ -11,6 +11,15 @@
   "homepage": "https://github.com/pdf4me/pdf4me-skills",
   "repository": "https://github.com/pdf4me/pdf4me-skills",
   "license": "MIT",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "PDF4me API key",
+      "description": "Your PDF4me API key from https://dev.pdf4me.com/dashboard/#/api-keys/",
+      "sensitive": true,
+      "required": true
+    }
+  },
   "keywords": [
     "pdf",
     "pdf4me",

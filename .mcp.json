@@ -4,7 +4,10 @@
       "command": "uvx",
       "args": [
         "pdf4me-mcp"
-      ]
+      ],
+      "env": {
+        "PDF4ME_API_KEY": "${user_config.api_key}"
+      }
     }
   }
 }
